@@ -1,0 +1,212 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "quality_tools_vanilla_plus:block/reforging_station_base_side",
+    "base_side": "quality_tools_vanilla_plus:block/reforging_station_base_side",
+    "base_top": "quality_tools_vanilla_plus:block/reforging_station_base_top",
+    "pedestal_side": "quality_tools_vanilla_plus:block/reforging_station_pedestal_side",
+    "slab_top": "quality_tools_vanilla_plus:block/reforging_station_slab_top",
+    "anvil_side": "quality_tools_vanilla_plus:block/reforging_station_anvil_side",
+    "anvil_top": "quality_tools_vanilla_plus:block/reforging_station_anvil_top",
+    "crystal": "quality_tools_vanilla_plus:block/reforging_station_amethyst_cluster"
+  },
+  "elements": [
+    {
+      "name": "mossy_stone_base",
+      "from": [1, 0, 1],
+      "to": [15, 4, 15],
+      "faces": {
+        "north": {"uv": [1, 12, 15, 16], "texture": "#base_side"},
+        "east": {"uv": [1, 12, 15, 16], "texture": "#base_side"},
+        "south": {"uv": [1, 12, 15, 16], "texture": "#base_side"},
+        "west": {"uv": [1, 12, 15, 16], "texture": "#base_side"},
+        "up": {"uv": [1, 1, 15, 15], "texture": "#base_top"},
+        "down": {"uv": [1, 1, 15, 15], "texture": "#base_top", "cullface": "down"}
+      }
+    },
+    {
+      "name": "pedestal_column",
+      "from": [3, 4, 3],
+      "to": [13, 9, 13],
+      "faces": {
+        "north": {"uv": [3, 7, 13, 12], "texture": "#pedestal_side"},
+        "east": {"uv": [3, 7, 13, 12], "texture": "#pedestal_side"},
+        "south": {"uv": [3, 7, 13, 12], "texture": "#pedestal_side"},
+        "west": {"uv": [3, 7, 13, 12], "texture": "#pedestal_side"}
+      }
+    },
+    {
+      "name": "forged_slate_slab",
+      "from": [2, 9, 2],
+      "to": [14, 11, 14],
+      "faces": {
+        "north": {"uv": [2, 0, 14, 2], "texture": "#slab_top"},
+        "east": {"uv": [2, 0, 14, 2], "texture": "#slab_top"},
+        "south": {"uv": [2, 0, 14, 2], "texture": "#slab_top"},
+        "west": {"uv": [2, 0, 14, 2], "texture": "#slab_top"},
+        "up": {"uv": [2, 2, 14, 14], "texture": "#slab_top"},
+        "down": {"uv": [2, 2, 14, 14], "texture": "#slab_top"}
+      }
+    },
+    {
+      "name": "mini_anvil_base",
+      "from": [5, 11, 4],
+      "to": [11, 12, 12],
+      "faces": {
+        "north": {"uv": [5, 14, 11, 15], "texture": "#anvil_side"},
+        "east": {"uv": [4, 14, 12, 15], "texture": "#anvil_side"},
+        "south": {"uv": [5, 14, 11, 15], "texture": "#anvil_side"},
+        "west": {"uv": [4, 14, 12, 15], "texture": "#anvil_side"},
+        "up": {"uv": [5, 4, 11, 12], "texture": "#anvil_top"}
+      }
+    },
+    {
+      "name": "mini_anvil_waist",
+      "from": [6, 12, 5.5],
+      "to": [10, 13.5, 10.5],
+      "faces": {
+        "north": {"uv": [6, 10, 10, 12], "texture": "#anvil_side"},
+        "east": {"uv": [5, 10, 11, 12], "texture": "#anvil_side"},
+        "south": {"uv": [6, 10, 10, 12], "texture": "#anvil_side"},
+        "west": {"uv": [5, 10, 11, 12], "texture": "#anvil_side"}
+      }
+    },
+    {
+      "name": "mini_anvil_head",
+      "from": [5, 13.5, 4],
+      "to": [11, 16, 12],
+      "faces": {
+        "north": {"uv": [5, 0, 11, 3], "texture": "#anvil_side"},
+        "east": {"uv": [4, 0, 12, 3], "texture": "#anvil_side"},
+        "south": {"uv": [5, 0, 11, 3], "texture": "#anvil_side"},
+        "west": {"uv": [4, 0, 12, 3], "texture": "#anvil_side"},
+        "up": {"uv": [5, 4, 11, 12], "texture": "#anvil_top", "cullface": "up"},
+        "down": {"uv": [5, 4, 11, 12], "texture": "#anvil_side"}
+      }
+    },
+    {
+      "name": "mini_anvil_horn_base",
+      "from": [6, 14, 2],
+      "to": [10, 15.8, 4],
+      "faces": {
+        "north": {"uv": [6, 1, 10, 3], "texture": "#anvil_side"},
+        "east": {"uv": [2, 1, 4, 3], "texture": "#anvil_side"},
+        "west": {"uv": [2, 1, 4, 3], "texture": "#anvil_side"},
+        "up": {"uv": [6, 2, 10, 4], "texture": "#anvil_top"},
+        "down": {"uv": [6, 2, 10, 4], "texture": "#anvil_side"}
+      }
+    },
+    {
+      "name": "mini_anvil_horn_tip",
+      "from": [7, 14.5, 1],
+      "to": [9, 15.6, 2],
+      "faces": {
+        "north": {"uv": [7, 2, 9, 3], "texture": "#anvil_side"},
+        "east": {"uv": [1, 2, 2, 3], "texture": "#anvil_side"},
+        "west": {"uv": [1, 2, 2, 3], "texture": "#anvil_side"},
+        "up": {"uv": [7, 1, 9, 2], "texture": "#anvil_top"},
+        "down": {"uv": [7, 1, 9, 2], "texture": "#anvil_side"}
+      }
+    },
+    {
+      "name": "mini_anvil_heel",
+      "from": [5.5, 14, 12],
+      "to": [10.5, 15.8, 13.5],
+      "faces": {
+        "south": {"uv": [5, 1, 11, 3], "texture": "#anvil_side"},
+        "east": {"uv": [12, 1, 14, 3], "texture": "#anvil_side"},
+        "west": {"uv": [12, 1, 14, 3], "texture": "#anvil_side"},
+        "up": {"uv": [5, 12, 11, 14], "texture": "#anvil_top"},
+        "down": {"uv": [5, 12, 11, 14], "texture": "#anvil_side"}
+      }
+    },
+    {
+      "name": "crystal_nw_a",
+      "from": [0.9, 4, 2.1],
+      "to": [3.3, 7.6, 2.1],
+      "shade": false,
+      "rotation": {"origin": [2.1, 4, 2.1], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "crystal_nw_b",
+      "from": [0.9, 4, 2.1],
+      "to": [3.3, 7.6, 2.1],
+      "shade": false,
+      "rotation": {"origin": [2.1, 4, 2.1], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "crystal_ne_a",
+      "from": [12.7, 4, 2.1],
+      "to": [15.1, 7.6, 2.1],
+      "shade": false,
+      "rotation": {"origin": [13.9, 4, 2.1], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "crystal_ne_b",
+      "from": [12.7, 4, 2.1],
+      "to": [15.1, 7.6, 2.1],
+      "shade": false,
+      "rotation": {"origin": [13.9, 4, 2.1], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "crystal_sw_a",
+      "from": [0.9, 4, 13.9],
+      "to": [3.3, 7.6, 13.9],
+      "shade": false,
+      "rotation": {"origin": [2.1, 4, 13.9], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "crystal_sw_b",
+      "from": [0.9, 4, 13.9],
+      "to": [3.3, 7.6, 13.9],
+      "shade": false,
+      "rotation": {"origin": [2.1, 4, 13.9], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "crystal_se_a",
+      "from": [12.7, 4, 13.9],
+      "to": [15.1, 7.6, 13.9],
+      "shade": false,
+      "rotation": {"origin": [13.9, 4, 13.9], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "crystal_se_b",
+      "from": [12.7, 4, 13.9],
+      "to": [15.1, 7.6, 13.9],
+      "shade": false,
+      "rotation": {"origin": [13.9, 4, 13.9], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#crystal"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#crystal"}
+      }
+    }
+  ]
+}

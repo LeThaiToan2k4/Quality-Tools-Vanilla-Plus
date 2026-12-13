@@ -1,0 +1,66 @@
+# Gradle cache & local properties
+.gradle/
+.gradle-test/
+.gradle-user/
+gradle-app.setting
+local.properties
+*.local.properties
+
+# Build outputs, compiled bytecode & stray archives
+build/
+bin/
+out/
+classes/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.zip
+*.tar.gz
+
+# Fabric Loom, Minecraft runtime, test runs & JVM crash dumps
+.fabric/
+remappedSrc/
+run/
+runs/
+run-*/
+crash-reports/
+debug/
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+
+# Logs, backups & temporary scripts
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+*.rej
+TempAssetGen.java
+
+# IDEs & Editor configurations
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated/
+
+# Local environment & secrets
+.env
+.env.*
+
+# Operating System specific files
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.lnk
+*:Zone.Identifier

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "quality_tools_vanilla_plus:reforging_station"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "quality_tools_vanilla_plus:blocks/reforging_station"
+}

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "${maven_group}.mixin.client",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "client": [
+    "AbstractContainerScreenTooltipMixin",
+    "GuiGraphicsTooltipMixin",
+    "GuiSelectedItemNameMixin",
+    "ScreenTooltipMixin",
+    "TooltipRenderUtilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

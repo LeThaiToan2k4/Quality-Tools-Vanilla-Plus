@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "SCS",
+    "O O"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:anvil"
+    },
+    "S": {
+      "item": "minecraft:stone_slab"
+    },
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "quality_tools_vanilla_plus:reforging_station",
+    "count": 1
+  }
+}

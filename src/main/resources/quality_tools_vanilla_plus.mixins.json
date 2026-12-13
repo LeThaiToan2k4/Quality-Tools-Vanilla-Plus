@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "${maven_group}.mixin",
+  "compatibilityLevel": "JAVA_${java_version}",
+  "mixins": [
+    "AnvilMenuMixin",
+    "CraftingQuickMoveMixin",
+    "FishingHookMixin",
+    "GrindstoneMenuMixin",
+    "ItemStackHoverNameMixin",
+    "LivingEntityGameplayMixin",
+    "PlayerShieldMixin",
+    "ProjectileWeaponMixin",
+    "RepairItemRecipeMixin",
+    "ResultSlotMixin",
+    "SmithingTransformRecipeMixin",
+    "ThrownTridentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
