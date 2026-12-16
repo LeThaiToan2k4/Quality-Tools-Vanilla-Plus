@@ -24,8 +24,8 @@ public final class QualityRoller {
 
         int roll = nextBound(boundedRandom, WEIGHT_SCALE);
         QualityTier tier = switch (source) {
-            case CRAFT_NEW -> pickTier(roll, 15, 52, 23, 10);
-            case CRAFT_REPAIR -> pickTier(roll, 10, 50, 28, 12);
+            case CRAFT_NEW -> pickTier(roll, 30, 55, 13, 2);
+            case CRAFT_REPAIR -> pickTier(roll, 50, 41, 8, 1);
             case LOOT_CHEST_STANDARD -> pickTier(roll, 5, 38, 35, 22);
             case LOOT_CHEST_HIGH_TIER -> pickTier(roll, 5, 33, 32, 20);
             case REFORGE -> throw new AssertionError("Handled above");

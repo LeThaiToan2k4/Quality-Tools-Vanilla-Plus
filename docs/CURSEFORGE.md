@@ -99,8 +99,8 @@ Place the following ingredients on a Crafting Table (`1x Anvil`, `2x Stone Slab`
 
 ### Crafting, Chest Loot & Workstations
 
-- **Crafting & Crafting Repair:** Newly crafted gear and 2-item crafting repairs roll between `Poor`, `Common`, `Uncommon`, and `Epic` when picked up (automated Crafter blocks always produce `Common` gear).
-- **Dungeon & Structure Chests:** Loot chests can contain gear up to `Epic`, while **End City Treasure** (all gear) and **Ancient City** chests (pickaxes) can contain `Legendary` gear right out of the chest!
+- **Crafting & Crafting Repair:** Newly crafted gear and 2-item crafting repairs mostly roll `Poor` or `Common` with rare chances for `Uncommon` or `Epic` and never `Legendary` (2-item crafting repairs have lower odds than crafting new gear, and automated Crafter blocks always produce `Common` gear).
+- **Dungeon & Structure Chests:** Standard loot chests can contain gear up to `Epic`, while **End City Treasure** (all gear) and **Ancient City** chests (pickaxes) remain rare sources of `Legendary` gear right out of the chest alongside the **Reforging Station** as your primary path to high-tier and `Legendary` equipment.
 - **Villager Trades, Mob Drops & Fishing:** Always start at `Common` quality.
 - **Anvil:** Preserves your item's quality across repairs, enchanting, and renaming. Custom-named items keep their custom name without adding a tier prefix and automatically update their text color to match their quality tier.
 - **Smithing Table:** Upgrading Diamond gear to Netherite preserves its exact quality tier and scales its bonuses onto Netherite's stronger base stats.

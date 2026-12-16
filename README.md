@@ -101,14 +101,16 @@ Craft the **Reforging Station** on a Crafting Table using `1x Anvil`, `2x Stone 
 
 | Source / Workstation | Quality Behavior |
 |---|---|
-| **Player Crafting (2x2 / 3x3)** | Rolls on pickup: `15%` Poor, `52%` Common, `23%` Uncommon, `10%` Epic, `0%` Legendary (`Crafter` blocks stay `Common`). |
-| **2-Item Crafting Repair** | Preview stays hidden; rolls on pickup: `10%` Poor, `50%` Common, `28%` Uncommon, `12%` Epic, `0%` Legendary. |
+| **Player Crafting (2x2 / 3x3)** | Rolls on pickup: `30%` Poor, `55%` Common, `13%` Uncommon, `2%` Epic, `0%` Legendary (`Crafter` blocks stay `Common`). |
+| **2-Item Crafting Repair** | Preview stays hidden; rolls on pickup: `50%` Poor, `41%` Common, `8%` Uncommon, `1%` Epic, `0%` Legendary. |
 | **Standard Chest Loot** | Dungeon/structure chests roll: `5%` Poor, `38%` Common, `35%` Uncommon, `22%` Epic, `0%` Legendary. |
 | **High-Tier Chest Loot** | `End City Treasure` (all supported gear) and `Ancient City` (pickaxes only) roll: `5%` Poor, `33%` Common, `32%` Uncommon, `20%` Epic, `10%` Legendary. |
 | **Villager Trades, Mob Drops, Fishing** | Always default to `Common` (never auto-rolled). |
 | **Anvil** | Always preserves the left input's exact quality, stats, and hidden pity across repairs, enchanting, and renaming. |
 | **Smithing Table** | Preserves Diamond gear's exact quality and pity when upgrading to Netherite, and recalculates durability/attributes onto Netherite's base stats. |
 | **Grindstone** | Combining 2 items resets the output to `Common` (`0` pity); single-item disenchanting keeps existing quality untouched. |
+
+> **Progression Note:** Newly crafted and 2-item crafting-repaired gear have low odds for higher tiers (`Epic` remains rarely obtainable, and `Legendary` can never be rolled through crafting or crafting repair). Use the **Reforging Station** as your primary way to pursue high tiers and `Legendary` equipment, alongside rare `Legendary` drops from high-tier loot chests (`End City Treasure` and `Ancient City` pickaxes).
 
 ---
 
@@ -248,14 +250,16 @@ Chế tạo **Bàn Rèn Lại** trên Bàn Chế Tạo bằng `1x Đe (Anvil)`, 
 
 | Nguồn / Bàn chức năng | Quy tắc xử lý phẩm chất |
 |---|---|
-| **Chế tạo thủ công (2x2 / 3x3)** | Random khi lấy ra: `15%` Poor, `52%` Common, `23%` Uncommon, `10%` Epic, `0%` Legendary (máy `Crafter` luôn ra `Common`). |
-| **Ghép sửa 2 món ở bàn chế tạo** | Ẩn xem trước; random khi lấy ra: `10%` Poor, `50%` Common, `28%` Uncommon, `12%` Epic, `0%` Legendary. |
+| **Chế tạo thủ công (2x2 / 3x3)** | Random khi lấy ra: `30%` Poor, `55%` Common, `13%` Uncommon, `2%` Epic, `0%` Legendary (máy `Crafter` luôn ra `Common`). |
+| **Ghép sửa 2 món ở bàn chế tạo** | Ẩn xem trước; random khi lấy ra: `50%` Poor, `41%` Common, `8%` Uncommon, `1%` Epic, `0%` Legendary. |
 | **Rương kho báu thường** | Rương công trình/hầm ngục: `5%` Poor, `38%` Common, `35%` Uncommon, `22%` Epic, `0%` Legendary. |
 | **Rương kho báu cao cấp** | `End City Treasure` (mọi trang bị) và `Ancient City` (chỉ Cuốc): `5%` Poor, `33%` Common, `32%` Uncommon, `20%` Epic, `10%` Legendary. |
 | **Giao dịch dân làng, rơi từ quái, câu cá** | Luôn mặc định `Common` (không tự roll). |
 | **Đe (Anvil)** | Giữ nguyên toàn bộ phẩm chất, chỉ số và bộ đếm pity của món bên trái khi sửa, ép sách hoặc đổi tên. |
 | **Bàn Rèn (Smithing Table)** | Giữ nguyên phẩm chất và pity của đồ Kim Cương khi nâng lên Netherite, đồng thời tính lại độ bền và chỉ số theo nền Netherite mới. |
 | **Đá Mài (Grindstone)** | Ghép 2 món sẽ đặt lại về `Common` (`0` pity); tách phù phép 1 món giữ nguyên phẩm chất hiện có. |
+
+> **Lưu ý tiến trình:** Trang bị mới chế tạo hoặc ghép sửa 2 món có tỷ lệ ra bậc cao thấp (vẫn có cơ hội hiếm ra `Epic`, không bao giờ ra `Legendary`). Hãy dùng **Bàn Rèn Lại (Reforging Station)** làm con đường chính để nâng lên phẩm chất cao và `Legendary`, bên cạnh tỷ lệ rơi hiếm từ rương kho báu cao cấp (`End City Treasure` và Cuốc ở `Ancient City`).
 
 ---
 
