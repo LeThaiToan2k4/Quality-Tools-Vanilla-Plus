@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vn.thaistoanf.qualitytools.bridge.client.GuiBridge;
 
 /**
- * Isolated 1.21.1 screen item tooltip helper mixin.
+ * Isolated client screen item tooltip helper mixin.
  * Covers callers such as {@code RecipeBookPage} that build item lines via {@link Screen#getTooltipFromItem}
- * before passing them to {@code GuiGraphics#renderTooltip(Font, List, Optional, int, int)}.
+ * before passing them to {@code GuiGraphics#renderTooltip}.
  */
 @Mixin(Screen.class)
 public abstract class ScreenTooltipMixin {
@@ -23,7 +23,7 @@ public abstract class ScreenTooltipMixin {
             method = "getTooltipFromItem(Lnet/minecraft/client/Minecraft;Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;",
             at = @At("HEAD")
     )
-    private static void qualitytools$captureScreenTooltipItem(
+    private static void quality_tools_vanilla_plus$captureScreenTooltipItem(
             Minecraft minecraft,
             ItemStack item,
             CallbackInfoReturnable<List<Component>> cir

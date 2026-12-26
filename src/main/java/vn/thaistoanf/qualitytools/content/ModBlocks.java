@@ -3,6 +3,8 @@ package vn.thaistoanf.qualitytools.content;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -20,11 +22,22 @@ public final class ModBlocks {
             "reforging_station"
     );
 
+    private static final ResourceKey<Block> REFORGING_STATION_BLOCK_KEY = ResourceKey.create(
+            Registries.BLOCK,
+            REFORGING_STATION_ID
+    );
+
+    private static final ResourceKey<Item> REFORGING_STATION_ITEM_KEY = ResourceKey.create(
+            Registries.ITEM,
+            REFORGING_STATION_ID
+    );
+
     public static final Block REFORGING_STATION = Registry.register(
             BuiltInRegistries.BLOCK,
-            REFORGING_STATION_ID,
+            REFORGING_STATION_BLOCK_KEY,
             new ReforgingStationBlock(
                     BlockBehaviour.Properties.of()
+                            .setId(REFORGING_STATION_BLOCK_KEY)
                             .mapColor(MapColor.METAL)
                             .instrument(NoteBlockInstrument.BASEDRUM)
                             .requiresCorrectToolForDrops()
@@ -36,8 +49,13 @@ public final class ModBlocks {
 
     public static final Item REFORGING_STATION_ITEM = Registry.register(
             BuiltInRegistries.ITEM,
-            REFORGING_STATION_ID,
-            new BlockItem(REFORGING_STATION, new Item.Properties())
+            REFORGING_STATION_ITEM_KEY,
+            new BlockItem(
+                    REFORGING_STATION,
+                    new Item.Properties()
+                            .setId(REFORGING_STATION_ITEM_KEY)
+                            .useBlockDescriptionPrefix()
+            )
     );
 
     private ModBlocks() {

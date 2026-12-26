@@ -17,7 +17,7 @@ public abstract class RepairItemRecipeMixin {
             method = "assemble(Lnet/minecraft/world/item/crafting/CraftingInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;",
             at = @At("RETURN")
     )
-    private void qualitytools$hideRepairPreviewQuality(
+    private void quality_tools_vanilla_plus$hideRepairPreviewQuality(
             CraftingInput input,
             HolderLookup.Provider registries,
             CallbackInfoReturnable<ItemStack> cir

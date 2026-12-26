@@ -23,7 +23,7 @@ public abstract class GuiSelectedItemNameMixin {
             at = @At("STORE"),
             ordinal = 0
     )
-    private MutableComponent qualitytools$styleSelectedItemName(MutableComponent original) {
+    private MutableComponent quality_tools_vanilla_plus$styleSelectedItemName(MutableComponent original) {
         return StackBridge.applyStyledDisplayName(this.lastToolHighlight, original);
     }
 }

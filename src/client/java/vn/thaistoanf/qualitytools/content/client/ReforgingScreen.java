@@ -1,6 +1,5 @@
 package vn.thaistoanf.qualitytools.content.client;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -11,6 +10,7 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -203,74 +203,92 @@ public final class ReforgingScreen extends AbstractContainerScreen<ReforgingMenu
         int y = this.topPos;
         ResourceLocation texture = this.getActiveTexture();
 
-        RenderSystem.enableBlend();
         // Main 176x166 container sheet
-        graphics.blit(texture, x, y, 0, 0, this.imageWidth, this.imageHeight, TEXTURE_SIZE, TEXTURE_SIZE);
+        blitGuiAtlas(graphics, texture, x, y, 0, 0, this.imageWidth, this.imageHeight);
 
         // Glowing flow arrows when ready to reforge
         if (this.menu.canReforge()) {
-            graphics.blit(texture, x + 37, y + 48, SMALL_ARROW_U, SMALL_ARROW_V, SMALL_ARROW_W, SMALL_ARROW_H, TEXTURE_SIZE, TEXTURE_SIZE);
-            graphics.blit(texture, x + 69, y + 48, SMALL_ARROW_U, SMALL_ARROW_V, SMALL_ARROW_W, SMALL_ARROW_H, TEXTURE_SIZE, TEXTURE_SIZE);
-            graphics.blit(texture, x + 101, y + 47, BIG_ARROW_U, BIG_ARROW_V, BIG_ARROW_W, BIG_ARROW_H, TEXTURE_SIZE, TEXTURE_SIZE);
+            blitGuiAtlas(graphics, texture, x + 37, y + 48, SMALL_ARROW_U, SMALL_ARROW_V, SMALL_ARROW_W, SMALL_ARROW_H);
+            blitGuiAtlas(graphics, texture, x + 69, y + 48, SMALL_ARROW_U, SMALL_ARROW_V, SMALL_ARROW_W, SMALL_ARROW_H);
+            blitGuiAtlas(graphics, texture, x + 101, y + 47, BIG_ARROW_U, BIG_ARROW_V, BIG_ARROW_W, BIG_ARROW_H);
         }
 
         // Golden highlight frame around Gear slot when Legendary
         ItemStack gear = this.menu.getGearStack();
         if (!gear.isEmpty() && StackBridge.getEffectiveTier(gear) == QualityTier.LEGENDARY) {
-            graphics.blit(
+            blitGuiAtlas(
+                    graphics,
                     texture,
                     x + ReforgingMenu.SLOT_GEAR_X - 2,
                     y + ReforgingMenu.SLOT_GEAR_Y - 2,
                     LEGENDARY_FRAME_U,
                     LEGENDARY_FRAME_V,
                     LEGENDARY_FRAME_SIZE,
-                    LEGENDARY_FRAME_SIZE,
-                    TEXTURE_SIZE,
-                    TEXTURE_SIZE
+                    LEGENDARY_FRAME_SIZE
             );
         }
 
         // Semi-transparent ghost slot icons (rendered ONLY when empty)
         if (gear.isEmpty()) {
-            graphics.blit(
+            blitGuiAtlas(
+                    graphics,
                     texture,
                     x + ReforgingMenu.SLOT_GEAR_X,
                     y + ReforgingMenu.SLOT_GEAR_Y,
                     GHOST_GEAR_U,
                     GHOST_ICON_V,
                     GHOST_ICON_SIZE,
-                    GHOST_ICON_SIZE,
-                    TEXTURE_SIZE,
-                    TEXTURE_SIZE
+                    GHOST_ICON_SIZE
             );
         }
         if (this.menu.getMaterialStack().isEmpty()) {
-            graphics.blit(
+            blitGuiAtlas(
+                    graphics,
                     texture,
                     x + ReforgingMenu.SLOT_MATERIAL_X,
                     y + ReforgingMenu.SLOT_MATERIAL_Y,
                     GHOST_MATERIAL_U,
                     GHOST_ICON_V,
                     GHOST_ICON_SIZE,
-                    GHOST_ICON_SIZE,
-                    TEXTURE_SIZE,
-                    TEXTURE_SIZE
+                    GHOST_ICON_SIZE
             );
         }
         if (this.menu.getAmethystStack().isEmpty()) {
-            graphics.blit(
+            blitGuiAtlas(
+                    graphics,
                     texture,
                     x + ReforgingMenu.SLOT_AMETHYST_X,
                     y + ReforgingMenu.SLOT_AMETHYST_Y,
                     GHOST_AMETHYST_U,
                     GHOST_ICON_V,
                     GHOST_ICON_SIZE,
-                    GHOST_ICON_SIZE,
-                    TEXTURE_SIZE,
-                    TEXTURE_SIZE
+                    GHOST_ICON_SIZE
             );
         }
-        RenderSystem.disableBlend();
+    }
+
+    private static void blitGuiAtlas(
+            GuiGraphics graphics,
+            ResourceLocation texture,
+            int x,
+            int y,
+            int u,
+            int v,
+            int width,
+            int height
+    ) {
+        graphics.blit(
+                RenderType::guiTextured,
+                texture,
+                x,
+                y,
+                (float) u,
+                (float) v,
+                width,
+                height,
+                TEXTURE_SIZE,
+                TEXTURE_SIZE
+        );
     }
 
     @Override
@@ -418,19 +436,16 @@ public final class ReforgingScreen extends AbstractContainerScreen<ReforgingMenu
             } else {
                 v = REFORGE_SPRITE_NORMAL_V;
             }
-            RenderSystem.enableBlend();
-            graphics.blit(
+            blitGuiAtlas(
+                    graphics,
                     ReforgingScreen.this.getActiveTexture(),
                     this.getX(),
                     this.getY(),
                     REFORGE_SPRITE_U,
                     v,
                     this.width,
-                    this.height,
-                    TEXTURE_SIZE,
-                    TEXTURE_SIZE
+                    this.height
             );
-            RenderSystem.disableBlend();
         }
 
         @Override
@@ -452,19 +467,16 @@ public final class ReforgingScreen extends AbstractContainerScreen<ReforgingMenu
         @Override
         protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
             int u = this.isHovered() ? THEME_SPRITE_HOVER_U : THEME_SPRITE_NORMAL_U;
-            RenderSystem.enableBlend();
-            graphics.blit(
+            blitGuiAtlas(
+                    graphics,
                     ReforgingScreen.this.getActiveTexture(),
                     this.getX(),
                     this.getY(),
                     u,
                     THEME_SPRITE_V,
                     this.width,
-                    this.height,
-                    TEXTURE_SIZE,
-                    TEXTURE_SIZE
+                    this.height
             );
-            RenderSystem.disableBlend();
         }
 
         @Override

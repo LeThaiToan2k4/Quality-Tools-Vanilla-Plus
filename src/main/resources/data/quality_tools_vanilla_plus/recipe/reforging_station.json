@@ -7,18 +7,10 @@
     "O O"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:anvil"
-    },
-    "S": {
-      "item": "minecraft:stone_slab"
-    },
-    "C": {
-      "item": "minecraft:crafting_table"
-    },
-    "O": {
-      "item": "minecraft:obsidian"
-    }
+    "A": "minecraft:anvil",
+    "S": "minecraft:stone_slab",
+    "C": "minecraft:crafting_table",
+    "O": "minecraft:obsidian"
   },
   "result": {
     "id": "quality_tools_vanilla_plus:reforging_station",

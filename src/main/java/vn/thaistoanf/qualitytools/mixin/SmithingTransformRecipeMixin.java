@@ -16,7 +16,7 @@ public abstract class SmithingTransformRecipeMixin {
             method = "assemble(Lnet/minecraft/world/item/crafting/SmithingRecipeInput;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/item/ItemStack;",
             at = @At("RETURN")
     )
-    private void qualitytools$recalculateUpgradedBaseStats(
+    private void quality_tools_vanilla_plus$recalculateUpgradedBaseStats(
             SmithingRecipeInput input,
             HolderLookup.Provider registries,
             CallbackInfoReturnable<ItemStack> cir

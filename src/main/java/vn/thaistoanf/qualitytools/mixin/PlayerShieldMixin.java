@@ -1,14 +1,16 @@
 package vn.thaistoanf.qualitytools.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import vn.thaistoanf.qualitytools.bridge.CategoryBridge;
 import vn.thaistoanf.qualitytools.bridge.StackBridge;
 import vn.thaistoanf.qualitytools.core.EquipmentCategory;
@@ -20,28 +22,35 @@ public abstract class PlayerShieldMixin extends LivingEntity {
         super(entityType, level);
     }
 
-    @ModifyArg(
-            method = "disableShield()V",
+    @WrapOperation(
+            method = "disableShield(Lnet/minecraft/world/item/ItemStack;)V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/item/ItemCooldowns;addCooldown(Lnet/minecraft/world/item/Item;I)V"
-            ),
-            index = 1
+                    target = "Lnet/minecraft/world/item/ItemCooldowns;addCooldown(Lnet/minecraft/world/item/ItemStack;I)V"
+            )
     )
-    private int qualitytools$scaleShieldDisableCooldown(int cooldownTicks) {
-        ItemStack shieldStack = this.qualitytools$resolveActiveShield();
-        if (shieldStack.isEmpty()) {
-            return cooldownTicks;
+    private void quality_tools_vanilla_plus$scaleShieldDisableCooldown(
+            ItemCooldowns cooldowns,
+            ItemStack blockingStack,
+            int cooldownTicks,
+            Operation<Void> original
+    ) {
+        ItemStack shieldStack = this.quality_tools_vanilla_plus$resolveActiveShield(blockingStack);
+        int scaledTicks = cooldownTicks;
+        if (!shieldStack.isEmpty()) {
+            double disablePct = StackBridge.getStatValue(shieldStack, StatType.SHIELD_DISABLE_PCT);
+            if (disablePct != 0.0) {
+                scaledTicks = Math.max(10, Math.round(cooldownTicks * (float) (1.0 + disablePct)));
+            }
         }
-        double disablePct = StackBridge.getStatValue(shieldStack, StatType.SHIELD_DISABLE_PCT);
-        if (disablePct == 0.0) {
-            return cooldownTicks;
-        }
-        return Math.max(10, Math.round(cooldownTicks * (float) (1.0 + disablePct)));
+        original.call(cooldowns, blockingStack, scaledTicks);
     }
 
     @Unique
-    private ItemStack qualitytools$resolveActiveShield() {
+    private ItemStack quality_tools_vanilla_plus$resolveActiveShield(ItemStack blockingStack) {
+        if (CategoryBridge.isCategory(blockingStack, EquipmentCategory.SHIELD)) {
+            return blockingStack;
+        }
         ItemStack using = this.getUseItem();
         if (CategoryBridge.isCategory(using, EquipmentCategory.SHIELD)) {
             return using;

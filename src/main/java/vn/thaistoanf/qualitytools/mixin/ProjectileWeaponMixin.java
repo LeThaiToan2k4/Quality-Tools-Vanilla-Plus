@@ -19,7 +19,7 @@ public abstract class ProjectileWeaponMixin {
             method = "createProjectile(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/projectile/Projectile;",
             at = @At("RETURN")
     )
-    private void qualitytools$scaleArrowBaseDamage(
+    private void quality_tools_vanilla_plus$scaleArrowBaseDamage(
             Level level,
             LivingEntity shooter,
             ItemStack weapon,

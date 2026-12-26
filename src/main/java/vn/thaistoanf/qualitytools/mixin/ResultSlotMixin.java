@@ -27,12 +27,12 @@ public abstract class ResultSlotMixin implements CraftingSlotCarrier {
     private int removeCount;
 
     @Override
-    public CraftingContainer qualitytools$getCraftSlots() {
+    public CraftingContainer quality_tools_vanilla_plus$getCraftSlots() {
         return this.craftSlots;
     }
 
     @Inject(method = "checkTakeAchievements(Lnet/minecraft/world/item/ItemStack;)V", at = @At("HEAD"))
-    private void qualitytools$rollQualityOnCraftPickup(ItemStack stack, CallbackInfo ci) {
+    private void quality_tools_vanilla_plus$rollQualityOnCraftPickup(ItemStack stack, CallbackInfo ci) {
         if (this.removeCount > 0 && !stack.isEmpty()) {
             StackBridge.rollCraftedOutputIfEligible(this.player, this.craftSlots, stack);
         }

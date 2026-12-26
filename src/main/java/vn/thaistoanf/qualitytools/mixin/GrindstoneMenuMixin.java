@@ -15,7 +15,7 @@ public abstract class GrindstoneMenuMixin {
             method = "mergeItems(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;",
             at = @At("RETURN")
     )
-    private void qualitytools$resetCombinedOutputToCommon(
+    private void quality_tools_vanilla_plus$resetCombinedOutputToCommon(
             ItemStack first,
             ItemStack second,
             CallbackInfoReturnable<ItemStack> cir

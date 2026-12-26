@@ -2,21 +2,17 @@ package vn.thaistoanf.qualitytools.bridge;
 
 import java.util.Objects;
 import java.util.Optional;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.AnimalArmorItem;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.BrushItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.DiggerItem;
-import net.minecraft.world.item.ElytraItem;
-import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.Item;
@@ -27,11 +23,10 @@ import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.TieredItem;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.enchantment.Repairable;
+import net.minecraft.world.item.equipment.Equippable;
 import org.jetbrains.annotations.Nullable;
 import vn.thaistoanf.qualitytools.core.EquipmentCategory;
 
@@ -45,7 +40,8 @@ public final class CategoryBridge {
         }
 
         Item item = stack.getItem();
-        if (item instanceof AnimalArmorItem) {
+        Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+        if (item instanceof AnimalArmorItem || (equippable != null && equippable.slot() == EquipmentSlot.BODY)) {
             return Optional.empty();
         }
 
@@ -77,7 +73,7 @@ public final class CategoryBridge {
         if (stack.is(Items.SHIELD) || item instanceof ShieldItem) {
             return Optional.of(EquipmentCategory.SHIELD);
         }
-        if (stack.is(Items.ELYTRA) || item instanceof ElytraItem) {
+        if (stack.is(Items.ELYTRA) || stack.has(DataComponents.GLIDER)) {
             return Optional.of(EquipmentCategory.ELYTRA);
         }
         if (stack.is(ItemTags.HEAD_ARMOR)) {
@@ -92,8 +88,8 @@ public final class CategoryBridge {
         if (stack.is(ItemTags.FOOT_ARMOR)) {
             return Optional.of(EquipmentCategory.ARMOR_BOOTS);
         }
-        if (item instanceof ArmorItem armorItem) {
-            return classifyArmorSlot(armorItem.getEquipmentSlot());
+        if (item instanceof ArmorItem && equippable != null) {
+            return classifyArmorSlot(equippable.slot());
         }
         if (stack.is(Items.FISHING_ROD) || item instanceof FishingRodItem) {
             return Optional.of(EquipmentCategory.FISHING_ROD);
@@ -105,7 +101,7 @@ public final class CategoryBridge {
             return Optional.of(EquipmentCategory.UTILITY);
         }
 
-        return classifyModdedFallback(stack, item);
+        return classifyModdedFallback(stack, item, equippable);
     }
 
     public static boolean isSupported(@Nullable ItemStack stack) {
@@ -123,42 +119,43 @@ public final class CategoryBridge {
             return false;
         }
 
-        Item gearItem = gear.getItem();
-
         // 1. Netherite gear -> Netherite Scrap (overrides Vanilla netherite_ingot repair ingredient)
-        if (isTier(gearItem, Tiers.NETHERITE) || isArmorMaterial(gearItem, ArmorMaterials.NETHERITE)) {
+        if (hasRepairTag(gear, ItemTags.NETHERITE_TOOL_MATERIALS)
+                || hasRepairTag(gear, ItemTags.REPAIRS_NETHERITE_ARMOR)) {
             return material.is(Items.NETHERITE_SCRAP);
         }
         // 2. Wood tools/sword & Vanilla Shield -> #minecraft:planks
-        if (isTier(gearItem, Tiers.WOOD) || gear.is(Items.SHIELD)) {
+        if (hasRepairTag(gear, ItemTags.WOODEN_TOOL_MATERIALS) || gear.is(Items.SHIELD)) {
             return material.is(ItemTags.PLANKS);
         }
         // 3. Stone tools/sword -> #minecraft:stone_tool_materials
-        if (isTier(gearItem, Tiers.STONE)) {
+        if (hasRepairTag(gear, ItemTags.STONE_TOOL_MATERIALS)) {
             return material.is(ItemTags.STONE_TOOL_MATERIALS);
         }
         // 4. Leather armor -> Leather
-        if (isArmorMaterial(gearItem, ArmorMaterials.LEATHER)) {
+        if (hasRepairTag(gear, ItemTags.REPAIRS_LEATHER_ARMOR)) {
             return material.is(Items.LEATHER);
         }
         // 5. Chainmail, Iron gear, Shears, Flint & Steel -> Iron Ingot
-        if (isArmorMaterial(gearItem, ArmorMaterials.CHAIN)
-                || isTier(gearItem, Tiers.IRON)
-                || isArmorMaterial(gearItem, ArmorMaterials.IRON)
+        if (hasRepairTag(gear, ItemTags.REPAIRS_CHAIN_ARMOR)
+                || hasRepairTag(gear, ItemTags.IRON_TOOL_MATERIALS)
+                || hasRepairTag(gear, ItemTags.REPAIRS_IRON_ARMOR)
                 || gear.is(Items.SHEARS)
                 || gear.is(Items.FLINT_AND_STEEL)) {
             return material.is(Items.IRON_INGOT);
         }
         // 6. Gold tools/sword/armor -> Gold Ingot
-        if (isTier(gearItem, Tiers.GOLD) || isArmorMaterial(gearItem, ArmorMaterials.GOLD)) {
+        if (hasRepairTag(gear, ItemTags.GOLD_TOOL_MATERIALS)
+                || hasRepairTag(gear, ItemTags.REPAIRS_GOLD_ARMOR)) {
             return material.is(Items.GOLD_INGOT);
         }
         // 7. Diamond tools/sword/armor -> Diamond
-        if (isTier(gearItem, Tiers.DIAMOND) || isArmorMaterial(gearItem, ArmorMaterials.DIAMOND)) {
+        if (hasRepairTag(gear, ItemTags.DIAMOND_TOOL_MATERIALS)
+                || hasRepairTag(gear, ItemTags.REPAIRS_DIAMOND_ARMOR)) {
             return material.is(Items.DIAMOND);
         }
         // 8. Turtle Shell -> Turtle Scute
-        if (gear.is(Items.TURTLE_HELMET) || isArmorMaterial(gearItem, ArmorMaterials.TURTLE)) {
+        if (gear.is(Items.TURTLE_HELMET) || hasRepairTag(gear, ItemTags.REPAIRS_TURTLE_HELMET)) {
             return material.is(Items.TURTLE_SCUTE);
         }
         // 9. Elytra -> Phantom Membrane
@@ -182,10 +179,14 @@ public final class CategoryBridge {
             return material.is(Items.COPPER_INGOT);
         }
         // 14. Modded gear fallback
-        return gearItem.isValidRepairItem(gear, material);
+        return gear.isValidRepairItem(material);
     }
 
-    private static Optional<EquipmentCategory> classifyModdedFallback(ItemStack stack, Item item) {
+    private static Optional<EquipmentCategory> classifyModdedFallback(
+            ItemStack stack,
+            Item item,
+            @Nullable Equippable equippable
+    ) {
         Integer baseMaxDamage = item.components().get(DataComponents.MAX_DAMAGE);
         if (baseMaxDamage == null || baseMaxDamage <= 0) {
             return Optional.empty();
@@ -210,8 +211,8 @@ public final class CategoryBridge {
             return Optional.of(EquipmentCategory.FISHING_ROD);
         }
 
-        if (item instanceof Equipable equipable) {
-            Optional<EquipmentCategory> armorSlot = classifyArmorSlot(equipable.getEquipmentSlot());
+        if (equippable != null) {
+            Optional<EquipmentCategory> armorSlot = classifyArmorSlot(equippable.slot());
             if (armorSlot.isPresent()) {
                 return armorSlot;
             }
@@ -220,7 +221,7 @@ public final class CategoryBridge {
         if (hasDefaultAttackDamage(item)) {
             return Optional.of(EquipmentCategory.SWORD);
         }
-        if (item instanceof TieredItem) {
+        if (stack.has(DataComponents.TOOL)) {
             return Optional.of(EquipmentCategory.TOOL);
         }
         return Optional.empty();
@@ -249,11 +250,11 @@ public final class CategoryBridge {
         return false;
     }
 
-    private static boolean isTier(Item item, Tier expected) {
-        return item instanceof TieredItem tieredItem && tieredItem.getTier() == expected;
-    }
-
-    private static boolean isArmorMaterial(Item item, Holder<ArmorMaterial> expected) {
-        return item instanceof ArmorItem armorItem && armorItem.getMaterial().value() == expected.value();
+    private static boolean hasRepairTag(ItemStack gear, TagKey<Item> expectedTag) {
+        Repairable repairable = gear.get(DataComponents.REPAIRABLE);
+        if (repairable == null) {
+            repairable = gear.getItem().components().get(DataComponents.REPAIRABLE);
+        }
+        return repairable != null && repairable.items().unwrapKey().map(expectedTag::equals).orElse(false);
     }
 }

@@ -67,6 +67,9 @@ public final class GuiBridge {
             TooltipFlag tooltipFlag,
             List<Component> lines
     ) {
+        if (lines.isEmpty()) {
+            return;
+        }
         Optional<EquipmentCategory> categoryOpt = CategoryBridge.classify(stack);
         if (categoryOpt.isEmpty()) {
             return;
@@ -223,8 +226,6 @@ public final class GuiBridge {
 
     /**
      * Renders the 5-tier ancient/fantasy tooltip frame for supported equipment only.
-     * Isolated for 1.21.1; on 1.21.2+ this method and the client tooltip mixins can be replaced by
-     * native {@code DataComponents.TOOLTIP_STYLE}.
      *
      * @return {@code true} if a custom gear tooltip frame was drawn; {@code false} to keep Vanilla rendering.
      */

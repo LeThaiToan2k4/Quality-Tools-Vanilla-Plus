@@ -24,7 +24,7 @@ public abstract class ThrownTridentMixin extends AbstractArrow {
             ),
             index = 4
     )
-    private float qualitytools$scaleThrownTridentDamage(float baseDamage) {
+    private float quality_tools_vanilla_plus$scaleThrownTridentDamage(float baseDamage) {
         double thrownDamagePct = StackBridge.getStatValue(this.getWeaponItem(), StatType.THROWN_TRIDENT_DAMAGE_PCT);
         if (thrownDamagePct == 0.0) {
             return baseDamage;

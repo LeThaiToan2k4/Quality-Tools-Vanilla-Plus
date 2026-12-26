@@ -22,14 +22,14 @@ import vn.thaistoanf.qualitytools.content.ModDataComponents;
 public abstract class CraftingQuickMoveMixin {
     @Unique
     @Nullable
-    private ItemStack qualitytools$previewBackup;
+    private ItemStack quality_tools_vanilla_plus$previewBackup;
 
     @Inject(
             method = "quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;",
             at = @At("HEAD")
     )
-    private void qualitytools$prepareQuickMoveRoll(Player player, int index, CallbackInfoReturnable<ItemStack> cir) {
-        this.qualitytools$previewBackup = null;
+    private void quality_tools_vanilla_plus$prepareQuickMoveRoll(Player player, int index, CallbackInfoReturnable<ItemStack> cir) {
+        this.quality_tools_vanilla_plus$previewBackup = null;
         if (index != 0 || player.level().isClientSide()) {
             return;
         }
@@ -42,9 +42,9 @@ public abstract class CraftingQuickMoveMixin {
             return;
         }
         ItemStack backup = preview.copy();
-        CraftingContainer craftSlots = ((CraftingSlotCarrier) resultSlot).qualitytools$getCraftSlots();
+        CraftingContainer craftSlots = ((CraftingSlotCarrier) resultSlot).quality_tools_vanilla_plus$getCraftSlots();
         if (StackBridge.rollCraftedOutputIfEligible(player, craftSlots, preview)) {
-            this.qualitytools$previewBackup = backup;
+            this.quality_tools_vanilla_plus$previewBackup = backup;
         }
     }
 
@@ -52,9 +52,9 @@ public abstract class CraftingQuickMoveMixin {
             method = "quickMoveStack(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;",
             at = @At("RETURN")
     )
-    private void qualitytools$restorePreviewIfNotMoved(Player player, int index, CallbackInfoReturnable<ItemStack> cir) {
-        ItemStack backup = this.qualitytools$previewBackup;
-        this.qualitytools$previewBackup = null;
+    private void quality_tools_vanilla_plus$restorePreviewIfNotMoved(Player player, int index, CallbackInfoReturnable<ItemStack> cir) {
+        ItemStack backup = this.quality_tools_vanilla_plus$previewBackup;
+        this.quality_tools_vanilla_plus$previewBackup = null;
         ItemStack returnValue = cir.getReturnValue();
         if (backup != null && (returnValue == null || returnValue.isEmpty())) {
             AbstractContainerMenu menu = (AbstractContainerMenu) (Object) this;

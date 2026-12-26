@@ -1,5 +1,6 @@
 package vn.thaistoanf.qualitytools.mixin;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -17,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vn.thaistoanf.qualitytools.bridge.AttributeBridge;
 import vn.thaistoanf.qualitytools.bridge.CategoryBridge;
@@ -39,19 +39,19 @@ public abstract class LivingEntityGameplayMixin extends Entity {
     public abstract ItemStack getItemBySlot(EquipmentSlot slot);
 
     @Unique
-    private float qualitytools$drawSpeedAccumulator;
+    private float quality_tools_vanilla_plus$drawSpeedAccumulator;
 
     protected LivingEntityGameplayMixin(EntityType<?> entityType, Level level) {
         super(entityType, level);
     }
 
     @Inject(method = "startUsingItem(Lnet/minecraft/world/InteractionHand;)V", at = @At("HEAD"))
-    private void qualitytools$resetDrawSpeedAccumulator(InteractionHand hand, CallbackInfo ci) {
-        this.qualitytools$drawSpeedAccumulator = 0.0F;
+    private void quality_tools_vanilla_plus$resetDrawSpeedAccumulator(InteractionHand hand, CallbackInfo ci) {
+        this.quality_tools_vanilla_plus$drawSpeedAccumulator = 0.0F;
     }
 
     @Inject(method = "updateUsingItem(Lnet/minecraft/world/item/ItemStack;)V", at = @At("HEAD"))
-    private void qualitytools$accumulateRangedDrawSpeed(ItemStack usingItem, CallbackInfo ci) {
+    private void quality_tools_vanilla_plus$accumulateRangedDrawSpeed(ItemStack usingItem, CallbackInfo ci) {
         if (usingItem.isEmpty() || !CategoryBridge.isCategory(usingItem, EquipmentCategory.RANGED)) {
             return;
         }
@@ -61,39 +61,32 @@ public abstract class LivingEntityGameplayMixin extends Entity {
         }
 
         LivingEntity self = (LivingEntity) (Object) this;
-        this.qualitytools$drawSpeedAccumulator += (float) drawSpeedPct;
+        this.quality_tools_vanilla_plus$drawSpeedAccumulator += (float) drawSpeedPct;
 
-        while (this.qualitytools$drawSpeedAccumulator >= 1.0F && this.useItemRemaining > 1) {
+        while (this.quality_tools_vanilla_plus$drawSpeedAccumulator >= 1.0F && this.useItemRemaining > 1) {
             usingItem.onUseTick(this.level(), self, this.useItemRemaining);
             this.useItemRemaining--;
-            this.qualitytools$drawSpeedAccumulator -= 1.0F;
+            this.quality_tools_vanilla_plus$drawSpeedAccumulator -= 1.0F;
         }
 
         int maxDuration = usingItem.getUseDuration(self);
-        while (this.qualitytools$drawSpeedAccumulator <= -1.0F) {
+        while (this.quality_tools_vanilla_plus$drawSpeedAccumulator <= -1.0F) {
             if (this.useItemRemaining < maxDuration) {
                 this.useItemRemaining++;
             }
-            this.qualitytools$drawSpeedAccumulator += 1.0F;
+            this.quality_tools_vanilla_plus$drawSpeedAccumulator += 1.0F;
         }
     }
 
     @ModifyArg(
-            method = "travel(Lnet/minecraft/world/phys/Vec3;)V",
-            slice = @Slice(
-                    from = @At(
-                            value = "INVOKE",
-                            target = "Lnet/minecraft/world/entity/LivingEntity;isFallFlying()Z"
-                    )
-            ),
+            method = "travelFallFlying()V",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V",
-                    ordinal = 0
+                    target = "Lnet/minecraft/world/entity/LivingEntity;move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"
             ),
             index = 1
     )
-    private Vec3 qualitytools$scaleElytraGlideDisplacement(Vec3 movement) {
+    private Vec3 quality_tools_vanilla_plus$scaleElytraGlideDisplacement(Vec3 movement) {
         if (!this.isFallFlying()) {
             return movement;
         }
@@ -110,12 +103,16 @@ public abstract class LivingEntityGameplayMixin extends Entity {
     }
 
     @ModifyVariable(
-            method = "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+            method = "hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z",
             at = @At("HEAD"),
             argsOnly = true,
             ordinal = 0
     )
-    private float qualitytools$reduceElytraWallImpactDamage(float amount, DamageSource source) {
+    private float quality_tools_vanilla_plus$reduceElytraWallImpactDamage(
+            float amount,
+            ServerLevel level,
+            DamageSource source
+    ) {
         if (amount <= 0.0F || !source.is(DamageTypes.FLY_INTO_WALL)) {
             return amount;
         }

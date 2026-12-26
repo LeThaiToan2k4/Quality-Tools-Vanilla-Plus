@@ -5,6 +5,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.ItemCombinerMenu;
+import net.minecraft.world.inventory.ItemCombinerMenuSlotDefinition;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -22,13 +23,14 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
             @Nullable MenuType<?> type,
             int containerId,
             Inventory playerInventory,
-            ContainerLevelAccess access
+            ContainerLevelAccess access,
+            ItemCombinerMenuSlotDefinition slotDefinition
     ) {
-        super(type, containerId, playerInventory, access);
+        super(type, containerId, playerInventory, access, slotDefinition);
     }
 
     @Inject(method = "createResult()V", at = @At("TAIL"))
-    private void qualitytools$preserveLeftInputQuality(CallbackInfo ci) {
+    private void quality_tools_vanilla_plus$preserveLeftInputQuality(CallbackInfo ci) {
         ItemStack result = this.resultSlots.getItem(0);
         ItemStack leftInput = this.inputSlots.getItem(0);
         if (result.isEmpty() || leftInput.isEmpty() || !CategoryBridge.isSupported(result)) {

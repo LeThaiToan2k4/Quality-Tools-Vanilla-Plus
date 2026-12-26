@@ -37,11 +37,11 @@ public abstract class FishingHookMixin {
                     ordinal = 3
             )
     )
-    private void qualitytools$scaleFishingWaitTime(BlockPos pos, CallbackInfo ci) {
+    private void quality_tools_vanilla_plus$scaleFishingWaitTime(BlockPos pos, CallbackInfo ci) {
         if (this.timeUntilLured <= 0) {
             return;
         }
-        ItemStack rod = this.qualitytools$resolveActiveFishingRod();
+        ItemStack rod = this.quality_tools_vanilla_plus$resolveActiveFishingRod();
         if (rod.isEmpty()) {
             return;
         }
@@ -59,7 +59,7 @@ public abstract class FishingHookMixin {
             ),
             index = 0
     )
-    private float qualitytools$applyOffhandFishingRodLuck(float luck) {
+    private float quality_tools_vanilla_plus$applyOffhandFishingRodLuck(float luck) {
         Player owner = this.getPlayerOwner();
         if (owner == null) {
             return luck;
@@ -79,7 +79,7 @@ public abstract class FishingHookMixin {
     }
 
     @Unique
-    private ItemStack qualitytools$resolveActiveFishingRod() {
+    private ItemStack quality_tools_vanilla_plus$resolveActiveFishingRod() {
         Player owner = this.getPlayerOwner();
         if (owner == null) {
             return ItemStack.EMPTY;
