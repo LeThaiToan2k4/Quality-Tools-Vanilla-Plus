@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vn.thaistoanf.qualitytools.bridge.client.GuiBridge;
 
 /**
- * Isolated 1.21.2 client tooltip context mixin.
+ * Isolated 1.21.3 client tooltip context mixin.
  * Captures the hovered {@link ItemStack} strictly during item tooltip rendering and guarantees the static
  * reference is cleared immediately after every tooltip draw or when rendering non-item text tooltips.
  */
