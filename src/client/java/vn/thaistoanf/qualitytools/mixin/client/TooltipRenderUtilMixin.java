@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vn.thaistoanf.qualitytools.bridge.client.GuiBridge;
 
 /**
- * Isolated 1.21.3 client tooltip frame mixin.
+ * Isolated 1.21.4 client tooltip frame mixin.
  * Renders procedural 5-tier ancient/fantasy tooltip frames for supported equipment unless an explicit
  * {@code DataComponents.TOOLTIP_STYLE} resource location was specified on the stack.
  */
