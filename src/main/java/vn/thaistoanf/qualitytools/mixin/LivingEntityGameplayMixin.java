@@ -79,7 +79,7 @@ public abstract class LivingEntityGameplayMixin extends Entity {
     }
 
     @ModifyArg(
-            method = "travelFallFlying()V",
+            method = "travelFallFlying(Lnet/minecraft/world/phys/Vec3;)V",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/LivingEntity;move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"

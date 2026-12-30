@@ -2,12 +2,11 @@ package vn.thaistoanf.qualitytools.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.component.BlocksAttacks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,14 +15,10 @@ import vn.thaistoanf.qualitytools.bridge.StackBridge;
 import vn.thaistoanf.qualitytools.core.EquipmentCategory;
 import vn.thaistoanf.qualitytools.core.StatType;
 
-@Mixin(Player.class)
-public abstract class PlayerShieldMixin extends LivingEntity {
-    protected PlayerShieldMixin(EntityType<? extends LivingEntity> entityType, Level level) {
-        super(entityType, level);
-    }
-
+@Mixin(BlocksAttacks.class)
+public abstract class BlocksAttacksMixin {
     @WrapOperation(
-            method = "disableShield(Lnet/minecraft/world/item/ItemStack;)V",
+            method = "disable(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;FLnet/minecraft/world/item/ItemStack;)V",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/item/ItemCooldowns;addCooldown(Lnet/minecraft/world/item/ItemStack;I)V"
@@ -33,9 +28,13 @@ public abstract class PlayerShieldMixin extends LivingEntity {
             ItemCooldowns cooldowns,
             ItemStack blockingStack,
             int cooldownTicks,
-            Operation<Void> original
+            Operation<Void> original,
+            ServerLevel level,
+            LivingEntity entity,
+            float seconds,
+            ItemStack passedStack
     ) {
-        ItemStack shieldStack = this.quality_tools_vanilla_plus$resolveActiveShield(blockingStack);
+        ItemStack shieldStack = this.quality_tools_vanilla_plus$resolveActiveShield(blockingStack, passedStack, entity);
         int scaledTicks = cooldownTicks;
         if (!shieldStack.isEmpty()) {
             double disablePct = StackBridge.getStatValue(shieldStack, StatType.SHIELD_DISABLE_PCT);
@@ -47,21 +46,30 @@ public abstract class PlayerShieldMixin extends LivingEntity {
     }
 
     @Unique
-    private ItemStack quality_tools_vanilla_plus$resolveActiveShield(ItemStack blockingStack) {
+    private ItemStack quality_tools_vanilla_plus$resolveActiveShield(
+            ItemStack blockingStack,
+            ItemStack passedStack,
+            LivingEntity entity
+    ) {
         if (CategoryBridge.isCategory(blockingStack, EquipmentCategory.SHIELD)) {
             return blockingStack;
         }
-        ItemStack using = this.getUseItem();
-        if (CategoryBridge.isCategory(using, EquipmentCategory.SHIELD)) {
-            return using;
+        if (CategoryBridge.isCategory(passedStack, EquipmentCategory.SHIELD)) {
+            return passedStack;
         }
-        ItemStack offhand = this.getOffhandItem();
-        if (CategoryBridge.isCategory(offhand, EquipmentCategory.SHIELD)) {
-            return offhand;
-        }
-        ItemStack mainhand = this.getMainHandItem();
-        if (CategoryBridge.isCategory(mainhand, EquipmentCategory.SHIELD)) {
-            return mainhand;
+        if (entity != null) {
+            ItemStack using = entity.getUseItem();
+            if (CategoryBridge.isCategory(using, EquipmentCategory.SHIELD)) {
+                return using;
+            }
+            ItemStack offhand = entity.getOffhandItem();
+            if (CategoryBridge.isCategory(offhand, EquipmentCategory.SHIELD)) {
+                return offhand;
+            }
+            ItemStack mainhand = entity.getMainHandItem();
+            if (CategoryBridge.isCategory(mainhand, EquipmentCategory.SHIELD)) {
+                return mainhand;
+            }
         }
         return ItemStack.EMPTY;
     }

@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.TooltipDisplay;
 import org.jetbrains.annotations.Nullable;
 import vn.thaistoanf.qualitytools.bridge.AttributeBridge;
 import vn.thaistoanf.qualitytools.bridge.CategoryBridge;
@@ -191,12 +192,12 @@ public final class GuiBridge {
     }
 
     private static boolean hasDisplayedAttributeSection(ItemStack stack) {
-        ItemAttributeModifiers componentMods = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
-        if (componentMods != null) {
-            return componentMods.showInTooltip() && !componentMods.modifiers().isEmpty();
+        TooltipDisplay display = stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
+        if (!display.shows(DataComponents.ATTRIBUTE_MODIFIERS)) {
+            return false;
         }
-        ItemAttributeModifiers defaultMods = stack.getItem().components().get(DataComponents.ATTRIBUTE_MODIFIERS);
-        return defaultMods != null && defaultMods.showInTooltip() && !defaultMods.modifiers().isEmpty();
+        ItemAttributeModifiers mods = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        return !mods.modifiers().isEmpty();
     }
 
     private static int findInsertIndexBeforeAdvancedLines(ItemStack stack, TooltipFlag tooltipFlag, List<Component> lines) {

@@ -103,7 +103,6 @@ public final class AttributeBridge {
 
         ItemAttributeModifiers defaultMods = getPrototypeAttributeModifiers(stack.getItem());
         ItemAttributeModifiers currentComponent = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
-        boolean showInTooltip = currentComponent != null ? currentComponent.showInTooltip() : defaultMods.showInTooltip();
 
         List<ItemAttributeModifiers.Entry> mergedEntries = new ArrayList<>(defaultMods.modifiers());
         List<ItemAttributeModifiers.Entry> preservedCustomEntries = new ArrayList<>();
@@ -139,10 +138,10 @@ public final class AttributeBridge {
             injectedQualityCount++;
         }
 
-        if (injectedQualityCount == 0 && preservedCustomEntries.isEmpty() && showInTooltip == defaultMods.showInTooltip()) {
+        if (injectedQualityCount == 0 && preservedCustomEntries.isEmpty()) {
             restorePrototypeAttributeModifiers(stack);
         } else {
-            stack.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(List.copyOf(mergedEntries), showInTooltip));
+            stack.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(List.copyOf(mergedEntries)));
         }
     }
 
@@ -175,12 +174,12 @@ public final class AttributeBridge {
             }
         }
 
-        if (preservedCustomEntries.isEmpty() && currentComponent.showInTooltip() == defaultMods.showInTooltip()) {
+        if (preservedCustomEntries.isEmpty()) {
             restorePrototypeAttributeModifiers(stack);
         } else {
             List<ItemAttributeModifiers.Entry> rebuilt = new ArrayList<>(defaultMods.modifiers());
             rebuilt.addAll(preservedCustomEntries);
-            stack.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(List.copyOf(rebuilt), currentComponent.showInTooltip()));
+            stack.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(List.copyOf(rebuilt)));
         }
     }
 

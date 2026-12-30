@@ -7,14 +7,13 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.AnimalArmorItem;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.BrushItem;
 import net.minecraft.world.item.CrossbowItem;
-import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.FlintAndSteelItem;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,9 +21,11 @@ import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.enchantment.Repairable;
 import net.minecraft.world.item.equipment.Equippable;
 import org.jetbrains.annotations.Nullable;
@@ -41,7 +42,7 @@ public final class CategoryBridge {
 
         Item item = stack.getItem();
         Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
-        if (item instanceof AnimalArmorItem || (equippable != null && equippable.slot() == EquipmentSlot.BODY)) {
+        if (equippable != null && equippable.slot() == EquipmentSlot.BODY) {
             return Optional.empty();
         }
 
@@ -51,7 +52,7 @@ public final class CategoryBridge {
         if (stack.is(Items.TRIDENT) || item instanceof TridentItem) {
             return Optional.of(EquipmentCategory.TRIDENT);
         }
-        if (stack.is(ItemTags.SWORDS) || item instanceof SwordItem) {
+        if (stack.is(ItemTags.SWORDS)) {
             return Optional.of(EquipmentCategory.SWORD);
         }
         if (stack.is(ItemTags.PICKAXES)
@@ -60,7 +61,9 @@ public final class CategoryBridge {
                 || stack.is(ItemTags.HOES)
                 || stack.is(Items.SHEARS)
                 || item instanceof ShearsItem
-                || item instanceof DiggerItem) {
+                || item instanceof AxeItem
+                || item instanceof ShovelItem
+                || item instanceof HoeItem) {
             return Optional.of(EquipmentCategory.TOOL);
         }
         if (stack.is(Items.BOW)
@@ -87,9 +90,6 @@ public final class CategoryBridge {
         }
         if (stack.is(ItemTags.FOOT_ARMOR)) {
             return Optional.of(EquipmentCategory.ARMOR_BOOTS);
-        }
-        if (item instanceof ArmorItem && equippable != null) {
-            return classifyArmorSlot(equippable.slot());
         }
         if (stack.is(Items.FISHING_ROD) || item instanceof FishingRodItem) {
             return Optional.of(EquipmentCategory.FISHING_ROD);
@@ -210,6 +210,9 @@ public final class CategoryBridge {
         if (stack.is(ItemTags.FISHING_ENCHANTABLE)) {
             return Optional.of(EquipmentCategory.FISHING_ROD);
         }
+        if (stack.has(DataComponents.BLOCKS_ATTACKS) && !stack.has(DataComponents.WEAPON)) {
+            return Optional.of(EquipmentCategory.SHIELD);
+        }
 
         if (equippable != null) {
             Optional<EquipmentCategory> armorSlot = classifyArmorSlot(equippable.slot());
@@ -218,10 +221,15 @@ public final class CategoryBridge {
             }
         }
 
-        if (hasDefaultAttackDamage(item)) {
+        Tool tool = stack.get(DataComponents.TOOL);
+        Weapon weapon = stack.get(DataComponents.WEAPON);
+        if (tool != null && tool.canDestroyBlocksInCreative() && (weapon == null || weapon.itemDamagePerAttack() >= 2)) {
+            return Optional.of(EquipmentCategory.TOOL);
+        }
+        if (weapon != null || hasDefaultAttackDamage(item)) {
             return Optional.of(EquipmentCategory.SWORD);
         }
-        if (stack.has(DataComponents.TOOL)) {
+        if (tool != null) {
             return Optional.of(EquipmentCategory.TOOL);
         }
         return Optional.empty();

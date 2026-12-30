@@ -46,7 +46,7 @@ public abstract class ItemStackHoverNameMixin {
         MutableComponent wrapped = ComponentUtils.wrapInSquareBrackets(StackBridge.buildStyledDisplayName(self))
                 .withStyle(style -> style
                         .withColor(tierColor)
-                        .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_ITEM, new HoverEvent.ItemStackInfo(self)))
+                        .withHoverEvent(new HoverEvent.ShowItem(self))
                 );
         return wrapped;
     }

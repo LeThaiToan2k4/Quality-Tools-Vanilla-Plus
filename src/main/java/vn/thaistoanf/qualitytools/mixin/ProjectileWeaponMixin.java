@@ -30,7 +30,8 @@ public abstract class ProjectileWeaponMixin {
         if (cir.getReturnValue() instanceof AbstractArrow arrow) {
             double arrowDamagePct = StackBridge.getStatValue(weapon, StatType.ARROW_DAMAGE_PCT);
             if (arrowDamagePct != 0.0) {
-                arrow.setBaseDamage(Math.max(0.0, arrow.getBaseDamage() * (1.0 + arrowDamagePct)));
+                double baseDamage = ((AbstractArrowAccessor) arrow).quality_tools_vanilla_plus$getBaseDamage();
+                arrow.setBaseDamage(Math.max(0.0, baseDamage * (1.0 + arrowDamagePct)));
             }
         }
     }
