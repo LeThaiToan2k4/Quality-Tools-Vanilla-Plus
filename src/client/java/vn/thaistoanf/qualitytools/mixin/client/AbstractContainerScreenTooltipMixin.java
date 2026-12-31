@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vn.thaistoanf.qualitytools.bridge.client.GuiBridge;
 
 /**
- * Isolated client container slot tooltip context mixin.
+ * Isolated 1.21.6 client container slot tooltip context mixin.
  * Captures the hovered slot's {@link net.minecraft.world.item.ItemStack} (including Creative Search tab items)
- * strictly for the duration of {@link AbstractContainerScreen#renderTooltip(GuiGraphics, int, int)}.
+ * while {@link AbstractContainerScreen#renderTooltip(GuiGraphics, int, int)} queues a deferred tooltip.
  */
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenTooltipMixin {
@@ -32,12 +32,11 @@ public abstract class AbstractContainerScreenTooltipMixin {
             int mouseY,
             CallbackInfo ci
     ) {
-        AbstractContainerScreen<?> self = (AbstractContainerScreen<?>) (Object) this;
         Slot hovered = this.hoveredSlot;
-        if (self.getMenu().getCarried().isEmpty() && hovered != null && hovered.hasItem()) {
-            GuiBridge.setActiveTooltipStack(hovered.getItem());
+        if (hovered != null && hovered.hasItem()) {
+            GuiBridge.setPendingTooltipStack(hovered.getItem());
         } else {
-            GuiBridge.clearActiveTooltipStack();
+            GuiBridge.clearPendingTooltipStack();
         }
     }
 
@@ -51,6 +50,6 @@ public abstract class AbstractContainerScreenTooltipMixin {
             int mouseY,
             CallbackInfo ci
     ) {
-        GuiBridge.clearActiveTooltipStack();
+        GuiBridge.clearPendingTooltipStack();
     }
 }

@@ -12,14 +12,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vn.thaistoanf.qualitytools.bridge.client.GuiBridge;
 
 /**
- * Isolated 1.21.5 client tooltip frame mixin.
+ * Isolated 1.21.6 client tooltip frame mixin.
  * Renders procedural 5-tier ancient/fantasy tooltip frames for supported equipment unless an explicit
  * {@code DataComponents.TOOLTIP_STYLE} resource location was specified on the stack.
  */
 @Mixin(TooltipRenderUtil.class)
 public abstract class TooltipRenderUtilMixin {
     @Inject(
-            method = "renderTooltipBackground(Lnet/minecraft/client/gui/GuiGraphics;IIIIILnet/minecraft/resources/ResourceLocation;)V",
+            method = "renderTooltipBackground(Lnet/minecraft/client/gui/GuiGraphics;IIIILnet/minecraft/resources/ResourceLocation;)V",
             at = @At("HEAD"),
             cancellable = true
     )
@@ -29,12 +29,11 @@ public abstract class TooltipRenderUtilMixin {
             int y,
             int width,
             int height,
-            int z,
             @Nullable ResourceLocation tooltipStyle,
             CallbackInfo ci
     ) {
         ItemStack hoveredStack = GuiBridge.consumeActiveTooltipStack();
-        if (tooltipStyle == null && GuiBridge.renderTierTooltipFrame(graphics, hoveredStack, x, y, width, height, z)) {
+        if (tooltipStyle == null && GuiBridge.renderTierTooltipFrame(graphics, hoveredStack, x, y, width, height)) {
             ci.cancel();
         }
     }

@@ -33,6 +33,7 @@ import vn.thaistoanf.qualitytools.core.StatModifier;
 public final class GuiBridge {
     private static final int INACTIVE_SET_RGB = 0x808080;
 
+    private static ItemStack pendingTooltipStack = ItemStack.EMPTY;
     private static ItemStack activeTooltipStack = ItemStack.EMPTY;
 
     private GuiBridge() {
@@ -41,11 +42,28 @@ public final class GuiBridge {
     public static void registerClientTooltipHooks() {
         ItemTooltipCallback.EVENT.register(GuiBridge::onItemTooltip);
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
-            ScreenEvents.afterRender(screen).register((s, graphics, mouseX, mouseY, tickDelta) ->
-                    clearActiveTooltipStack()
+            ScreenEvents.beforeRender(screen).register((s, graphics, mouseX, mouseY, tickDelta) ->
+                    clearAllTooltipStacks()
             );
-            ScreenEvents.remove(screen).register(s -> clearActiveTooltipStack());
+            ScreenEvents.afterRender(screen).register((s, graphics, mouseX, mouseY, tickDelta) ->
+                    clearAllTooltipStacks()
+            );
+            ScreenEvents.remove(screen).register(s -> clearAllTooltipStacks());
         });
+    }
+
+    public static void setPendingTooltipStack(@Nullable ItemStack stack) {
+        pendingTooltipStack = (stack == null || stack.isEmpty()) ? ItemStack.EMPTY : stack;
+    }
+
+    public static ItemStack consumePendingTooltipStack() {
+        ItemStack stack = pendingTooltipStack;
+        pendingTooltipStack = ItemStack.EMPTY;
+        return stack;
+    }
+
+    public static void clearPendingTooltipStack() {
+        pendingTooltipStack = ItemStack.EMPTY;
     }
 
     public static void setActiveTooltipStack(@Nullable ItemStack stack) {
@@ -59,6 +77,11 @@ public final class GuiBridge {
     }
 
     public static void clearActiveTooltipStack() {
+        activeTooltipStack = ItemStack.EMPTY;
+    }
+
+    public static void clearAllTooltipStacks() {
+        pendingTooltipStack = ItemStack.EMPTY;
         activeTooltipStack = ItemStack.EMPTY;
     }
 
@@ -236,8 +259,7 @@ public final class GuiBridge {
             int x,
             int y,
             int width,
-            int height,
-            int z
+            int height
     ) {
         if (stack == null || stack.isEmpty() || !CategoryBridge.isSupported(stack)) {
             return false;
@@ -250,154 +272,154 @@ public final class GuiBridge {
         int bottom = y + height + 4;
 
         switch (tier) {
-            case POOR -> renderPoorFrame(graphics, left, top, right, bottom, z);
-            case COMMON -> renderCommonFrame(graphics, left, top, right, bottom, z);
-            case UNCOMMON -> renderUncommonFrame(graphics, left, top, right, bottom, z);
-            case EPIC -> renderEpicFrame(graphics, left, top, right, bottom, z);
-            case LEGENDARY -> renderLegendaryFrame(graphics, left, top, right, bottom, z);
+            case POOR -> renderPoorFrame(graphics, left, top, right, bottom);
+            case COMMON -> renderCommonFrame(graphics, left, top, right, bottom);
+            case UNCOMMON -> renderUncommonFrame(graphics, left, top, right, bottom);
+            case EPIC -> renderEpicFrame(graphics, left, top, right, bottom);
+            case LEGENDARY -> renderLegendaryFrame(graphics, left, top, right, bottom);
         }
         return true;
     }
 
-    private static void renderPoorFrame(GuiGraphics g, int l, int t, int r, int b, int z) {
+    private static void renderPoorFrame(GuiGraphics g, int l, int t, int r, int b) {
         // Dark weathered charcoal-rust background
-        fillRoundedPanel(g, l, t, r, b, z, 0xF20C0A0A, 0xF2171413, 0xF21E1714);
+        fillRoundedPanel(g, l, t, r, b, 0xF20C0A0A, 0xF2171413, 0xF21E1714);
 
         // Tarnished cracked iron border
-        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, z, 0xFF8C8987, 0xFF565352);
+        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, 0xFF8C8987, 0xFF565352);
 
         // Subtle rust patches along the iron frame
         int w = r - l;
         if (w >= 24) {
-            g.fill(l + 6, t + 1, l + 11, t + 2, z, 0xFF7B4A2D);
-            g.fill(r - 12, b - 2, r - 7, b - 1, z, 0xFF6B3D24);
+            g.fill(l + 6, t + 1, l + 11, t + 2, 0xFF7B4A2D);
+            g.fill(r - 12, b - 2, r - 7, b - 1, 0xFF6B3D24);
             // Cracks notched into the rusted border
-            pixel(g, r - 8, t + 1, z, 0xFF141110);
-            pixel(g, r - 8, t + 2, z, 0xFF2B2523);
-            pixel(g, l + 9, b - 2, z, 0xFF141110);
-            pixel(g, l + 10, b - 3, z, 0xFF2B2523);
+            pixel(g, r - 8, t + 1, 0xFF141110);
+            pixel(g, r - 8, t + 2, 0xFF2B2523);
+            pixel(g, l + 9, b - 2, 0xFF141110);
+            pixel(g, l + 10, b - 3, 0xFF2B2523);
         }
 
         // Cobweb threads in top-left and bottom-right inner corners
-        pixel(g, l + 2, t + 2, z, 0x99C4C4C4);
-        pixel(g, l + 3, t + 2, z, 0x66A8A8A8);
-        pixel(g, l + 2, t + 3, z, 0x66A8A8A8);
-        pixel(g, l + 4, t + 2, z, 0x449E9E9E);
-        pixel(g, l + 2, t + 4, z, 0x449E9E9E);
-        pixel(g, l + 3, t + 3, z, 0x55B8B8B8);
+        pixel(g, l + 2, t + 2, 0x99C4C4C4);
+        pixel(g, l + 3, t + 2, 0x66A8A8A8);
+        pixel(g, l + 2, t + 3, 0x66A8A8A8);
+        pixel(g, l + 4, t + 2, 0x449E9E9E);
+        pixel(g, l + 2, t + 4, 0x449E9E9E);
+        pixel(g, l + 3, t + 3, 0x55B8B8B8);
 
-        pixel(g, r - 3, b - 3, z, 0x88BDBDBD);
-        pixel(g, r - 4, b - 3, z, 0x559E9E9E);
-        pixel(g, r - 3, b - 4, z, 0x559E9E9E);
-        pixel(g, r - 4, b - 4, z, 0x449E9E9E);
+        pixel(g, r - 3, b - 3, 0x88BDBDBD);
+        pixel(g, r - 4, b - 3, 0x559E9E9E);
+        pixel(g, r - 3, b - 4, 0x559E9E9E);
+        pixel(g, r - 4, b - 4, 0x449E9E9E);
 
         // Dull iron corner caps
-        drawCornerPixel(g, l, t, r, b, z, 0xFF9E9E9E, 0xFF4A4645);
+        drawCornerPixel(g, l, t, r, b, 0xFF9E9E9E, 0xFF4A4645);
     }
 
-    private static void renderCommonFrame(GuiGraphics g, int l, int t, int r, int b, int z) {
+    private static void renderCommonFrame(GuiGraphics g, int l, int t, int r, int b) {
         // Dark ancient slate background
-        fillRoundedPanel(g, l, t, r, b, z, 0xF2080A0E, 0xF2151920, 0xF20E1117);
+        fillRoundedPanel(g, l, t, r, b, 0xF2080A0E, 0xF2151920, 0xF20E1117);
 
         // Beveled slate frame + recessed inner hairline
-        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, z, 0xFF7B8794, 0xFF46505C);
-        drawBorderSolid(g, l + 2, t + 2, r - 2, b - 2, z, 0x66252B34);
+        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, 0xFF7B8794, 0xFF46505C);
+        drawBorderSolid(g, l + 2, t + 2, r - 2, b - 2, 0x66252B34);
 
         // Metallic corner rivets at all 4 corners
-        drawRivet(g, l + 1, t + 1, z);
-        drawRivet(g, r - 3, t + 1, z);
-        drawRivet(g, l + 1, b - 3, z);
-        drawRivet(g, r - 3, b - 3, z);
+        drawRivet(g, l + 1, t + 1);
+        drawRivet(g, r - 3, t + 1);
+        drawRivet(g, l + 1, b - 3);
+        drawRivet(g, r - 3, b - 3);
     }
 
-    private static void renderUncommonFrame(GuiGraphics g, int l, int t, int r, int b, int z) {
+    private static void renderUncommonFrame(GuiGraphics g, int l, int t, int r, int b) {
         // Deep forest-jade background
-        fillRoundedPanel(g, l, t, r, b, z, 0xF206100A, 0xF20D1F15, 0xF208150E);
+        fillRoundedPanel(g, l, t, r, b, 0xF206100A, 0xF20D1F15, 0xF208150E);
 
         // Mossy emerald border + dark jade inner hairline
-        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, z, 0xFF55FF55, 0xFF1D8F40);
-        drawBorderSolid(g, l + 2, t + 2, r - 2, b - 2, z, 0x88144D26);
+        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, 0xFF55FF55, 0xFF1D8F40);
+        drawBorderSolid(g, l + 2, t + 2, r - 2, b - 2, 0x88144D26);
 
         // Moss accents along outer edges
         int w = r - l;
         if (w >= 26) {
-            g.fill(l + 5, t + 1, l + 8, t + 2, z, 0xFF2D7A3E);
-            g.fill(r - 8, b - 2, r - 5, b - 1, z, 0xFF246633);
+            g.fill(l + 5, t + 1, l + 8, t + 2, 0xFF2D7A3E);
+            g.fill(r - 8, b - 2, r - 5, b - 1, 0xFF246633);
         }
 
         // Carved emerald corner rune brackets
-        drawCornerBracket(g, l, t, r, b, z, 0xFF8CFF8C, 0xFF24A84B);
+        drawCornerBracket(g, l, t, r, b, 0xFF8CFF8C, 0xFF24A84B);
 
         // Centered carved emerald rune ticks on top and bottom borders
         if (w >= 24) {
             int cx = (l + r) / 2;
-            g.fill(cx - 2, t, cx + 3, t + 1, z, 0xFF24A84B);
-            pixel(g, cx, t, z, 0xFFA8FFA8);
-            pixel(g, cx, t + 1, z, 0xFF55FF55);
+            g.fill(cx - 2, t, cx + 3, t + 1, 0xFF24A84B);
+            pixel(g, cx, t, 0xFFA8FFA8);
+            pixel(g, cx, t + 1, 0xFF55FF55);
 
-            g.fill(cx - 2, b - 1, cx + 3, b, z, 0xFF1A7836);
-            pixel(g, cx, b - 1, z, 0xFF70FF70);
+            g.fill(cx - 2, b - 1, cx + 3, b, 0xFF1A7836);
+            pixel(g, cx, b - 1, 0xFF70FF70);
         }
     }
 
-    private static void renderEpicFrame(GuiGraphics g, int l, int t, int r, int b, int z) {
+    private static void renderEpicFrame(GuiGraphics g, int l, int t, int r, int b) {
         // Deep void-amethyst background
-        fillRoundedPanel(g, l, t, r, b, z, 0xF20B0514, 0xF21B0F2B, 0xF211081E);
+        fillRoundedPanel(g, l, t, r, b, 0xF20B0514, 0xF21B0F2B, 0xF211081E);
 
         // Luminous amethyst gradient border + glowing violet inner hairline
-        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, z, 0xFFD8B4FE, 0xFF8B3FE8);
-        drawBorderSolid(g, l + 2, t + 2, r - 2, b - 2, z, 0xAA581C87);
+        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, 0xFFD8B4FE, 0xFF8B3FE8);
+        drawBorderSolid(g, l + 2, t + 2, r - 2, b - 2, 0xAA581C87);
 
         // Faceted glowing amethyst crystals at all 4 corners
-        drawCornerGem(g, l, t, r, b, z, 0xFFF5EBFF, 0xFFC084FC, 0xFF6B21A8);
+        drawCornerGem(g, l, t, r, b, 0xFFF5EBFF, 0xFFC084FC, 0xFF6B21A8);
 
         // Glowing arcane rune chevrons centered on top and bottom borders
         int w = r - l;
         if (w >= 28) {
             int cx = (l + r) / 2;
-            g.fill(cx - 4, t, cx + 5, t + 1, z, 0xFF7E22CE);
-            g.fill(cx - 2, t, cx + 3, t + 1, z, 0xFFC084FC);
-            pixel(g, cx, t, z, 0xFFF3E8FF);
-            pixel(g, cx, t + 1, z, 0xFFD8B4FE);
+            g.fill(cx - 4, t, cx + 5, t + 1, 0xFF7E22CE);
+            g.fill(cx - 2, t, cx + 3, t + 1, 0xFFC084FC);
+            pixel(g, cx, t, 0xFFF3E8FF);
+            pixel(g, cx, t + 1, 0xFFD8B4FE);
 
-            g.fill(cx - 4, b - 1, cx + 5, b, z, 0xFF6B21A8);
-            g.fill(cx - 2, b - 1, cx + 3, b, z, 0xFFA855F7);
-            pixel(g, cx, b - 1, z, 0xFFE9D5FF);
+            g.fill(cx - 4, b - 1, cx + 5, b, 0xFF6B21A8);
+            g.fill(cx - 2, b - 1, cx + 3, b, 0xFFA855F7);
+            pixel(g, cx, b - 1, 0xFFE9D5FF);
         }
     }
 
-    private static void renderLegendaryFrame(GuiGraphics g, int l, int t, int r, int b, int z) {
+    private static void renderLegendaryFrame(GuiGraphics g, int l, int t, int r, int b) {
         // Regal deep warm bronze-obsidian background
-        fillRoundedPanel(g, l, t, r, b, z, 0xF2140B02, 0xF2241809, 0xF2150D04);
+        fillRoundedPanel(g, l, t, r, b, 0xF2140B02, 0xF2241809, 0xF2150D04);
 
         // Outer antique bronze shadow trim + embossed burnished gold main border + inner gilt filigree
-        drawBorderSolid(g, l, t, r, b, z, 0xFF6E4105);
-        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, z, 0xFFFFE57F, 0xFFCC7A00);
-        drawBorderSolid(g, l + 2, t + 2, r - 2, b - 2, z, 0x88FFAA00);
+        drawBorderSolid(g, l, t, r, b, 0xFF6E4105);
+        drawBorderGradient(g, l + 1, t + 1, r - 1, b - 1, 0xFFFFE57F, 0xFFCC7A00);
+        drawBorderSolid(g, l + 2, t + 2, r - 2, b - 2, 0x88FFAA00);
 
         // Ornate stepped gold filigree corners with embedded glowing amber-ruby gems
-        drawCornerGem(g, l, t, r, b, z, 0xFFFFF6C2, 0xFFFFAA00, 0xFF8C4A00);
+        drawCornerGem(g, l, t, r, b, 0xFFFFF6C2, 0xFFFFAA00, 0xFF8C4A00);
         // Inner filigree gold dots
-        pixel(g, l + 3, t + 3, z, 0xFFFFD54F);
-        pixel(g, r - 4, t + 3, z, 0xFFFFD54F);
-        pixel(g, l + 3, b - 4, z, 0xFFFFD54F);
-        pixel(g, r - 4, b - 4, z, 0xFFFFD54F);
+        pixel(g, l + 3, t + 3, 0xFFFFD54F);
+        pixel(g, r - 4, t + 3, 0xFFFFD54F);
+        pixel(g, l + 3, b - 4, 0xFFFFD54F);
+        pixel(g, r - 4, b - 4, 0xFFFFD54F);
 
         // Embossed ancient gold crest centered on top and bottom edges
         int w = r - l;
         if (w >= 30) {
             int cx = (l + r) / 2;
-            g.fill(cx - 5, t, cx + 6, t + 1, z, 0xFFB86B00);
-            g.fill(cx - 3, t, cx + 4, t + 1, z, 0xFFFFCC33);
-            g.fill(cx - 1, t - 1, cx + 2, t, z, 0xFFFFAA00);
-            pixel(g, cx, t - 1, z, 0xFFFFF6C2);
-            pixel(g, cx, t, z, 0xFFFFE066);
-            pixel(g, cx, t + 1, z, 0xFFFFAA00);
+            g.fill(cx - 5, t, cx + 6, t + 1, 0xFFB86B00);
+            g.fill(cx - 3, t, cx + 4, t + 1, 0xFFFFCC33);
+            g.fill(cx - 1, t - 1, cx + 2, t, 0xFFFFAA00);
+            pixel(g, cx, t - 1, 0xFFFFF6C2);
+            pixel(g, cx, t, 0xFFFFE066);
+            pixel(g, cx, t + 1, 0xFFFFAA00);
 
-            g.fill(cx - 4, b - 1, cx + 5, b, z, 0xFF9E5800);
-            g.fill(cx - 2, b - 1, cx + 3, b, z, 0xFFFFAA00);
-            pixel(g, cx, b, z, 0xFFFFCC33);
-            pixel(g, cx, b - 1, z, 0xFFFFE57F);
+            g.fill(cx - 4, b - 1, cx + 5, b, 0xFF9E5800);
+            g.fill(cx - 2, b - 1, cx + 3, b, 0xFFFFAA00);
+            pixel(g, cx, b, 0xFFFFCC33);
+            pixel(g, cx, b - 1, 0xFFFFE57F);
         }
     }
 
@@ -407,94 +429,93 @@ public final class GuiBridge {
             int t,
             int r,
             int b,
-            int z,
             int outerShadow,
             int bgTop,
             int bgBottom
     ) {
         // Outer 1px silhouette with 1px beveled corners (matches Vanilla TooltipRenderUtil shape)
-        g.fill(l + 1, t, r - 1, t + 1, z, outerShadow);
-        g.fill(l + 1, b - 1, r - 1, b, z, outerShadow);
-        g.fill(l, t + 1, l + 1, b - 1, z, outerShadow);
-        g.fill(r - 1, t + 1, r, b - 1, z, outerShadow);
+        g.fill(l + 1, t, r - 1, t + 1, outerShadow);
+        g.fill(l + 1, b - 1, r - 1, b, outerShadow);
+        g.fill(l, t + 1, l + 1, b - 1, outerShadow);
+        g.fill(r - 1, t + 1, r, b - 1, outerShadow);
         // Main vertical gradient interior
-        g.fillGradient(l + 1, t + 1, r - 1, b - 1, z, bgTop, bgBottom);
+        g.fillGradient(l + 1, t + 1, r - 1, b - 1, bgTop, bgBottom);
     }
 
-    private static void drawBorderGradient(GuiGraphics g, int l, int t, int r, int b, int z, int topColor, int bottomColor) {
-        g.fill(l, t, r, t + 1, z, topColor);
-        g.fill(l, b - 1, r, b, z, bottomColor);
-        g.fillGradient(l, t + 1, l + 1, b - 1, z, topColor, bottomColor);
-        g.fillGradient(r - 1, t + 1, r, b - 1, z, topColor, bottomColor);
+    private static void drawBorderGradient(GuiGraphics g, int l, int t, int r, int b, int topColor, int bottomColor) {
+        g.fill(l, t, r, t + 1, topColor);
+        g.fill(l, b - 1, r, b, bottomColor);
+        g.fillGradient(l, t + 1, l + 1, b - 1, topColor, bottomColor);
+        g.fillGradient(r - 1, t + 1, r, b - 1, topColor, bottomColor);
     }
 
-    private static void drawBorderSolid(GuiGraphics g, int l, int t, int r, int b, int z, int color) {
-        g.fill(l, t, r, t + 1, z, color);
-        g.fill(l, b - 1, r, b, z, color);
-        g.fill(l, t + 1, l + 1, b - 1, z, color);
-        g.fill(r - 1, t + 1, r, b - 1, z, color);
+    private static void drawBorderSolid(GuiGraphics g, int l, int t, int r, int b, int color) {
+        g.fill(l, t, r, t + 1, color);
+        g.fill(l, b - 1, r, b, color);
+        g.fill(l, t + 1, l + 1, b - 1, color);
+        g.fill(r - 1, t + 1, r, b - 1, color);
     }
 
-    private static void drawRivet(GuiGraphics g, int x, int y, int z) {
-        pixel(g, x, y, z, 0xFFB8C4D0);
-        pixel(g, x + 1, y, z, 0xFF6B7785);
-        pixel(g, x, y + 1, z, 0xFF6B7785);
-        pixel(g, x + 1, y + 1, z, 0xFF282E38);
+    private static void drawRivet(GuiGraphics g, int x, int y) {
+        pixel(g, x, y, 0xFFB8C4D0);
+        pixel(g, x + 1, y, 0xFF6B7785);
+        pixel(g, x, y + 1, 0xFF6B7785);
+        pixel(g, x + 1, y + 1, 0xFF282E38);
     }
 
-    private static void drawCornerPixel(GuiGraphics g, int l, int t, int r, int b, int z, int topColor, int bottomColor) {
-        pixel(g, l + 1, t + 1, z, topColor);
-        pixel(g, r - 2, t + 1, z, topColor);
-        pixel(g, l + 1, b - 2, z, bottomColor);
-        pixel(g, r - 2, b - 2, z, bottomColor);
+    private static void drawCornerPixel(GuiGraphics g, int l, int t, int r, int b, int topColor, int bottomColor) {
+        pixel(g, l + 1, t + 1, topColor);
+        pixel(g, r - 2, t + 1, topColor);
+        pixel(g, l + 1, b - 2, bottomColor);
+        pixel(g, r - 2, b - 2, bottomColor);
     }
 
-    private static void drawCornerBracket(GuiGraphics g, int l, int t, int r, int b, int z, int bright, int mid) {
+    private static void drawCornerBracket(GuiGraphics g, int l, int t, int r, int b, int bright, int mid) {
         // Top-left
-        g.fill(l, t, l + 3, t + 1, z, mid);
-        g.fill(l, t, l + 1, t + 3, z, mid);
-        pixel(g, l + 1, t + 1, z, bright);
+        g.fill(l, t, l + 3, t + 1, mid);
+        g.fill(l, t, l + 1, t + 3, mid);
+        pixel(g, l + 1, t + 1, bright);
         // Top-right
-        g.fill(r - 3, t, r, t + 1, z, mid);
-        g.fill(r - 1, t, r, t + 3, z, mid);
-        pixel(g, r - 2, t + 1, z, bright);
+        g.fill(r - 3, t, r, t + 1, mid);
+        g.fill(r - 1, t, r, t + 3, mid);
+        pixel(g, r - 2, t + 1, bright);
         // Bottom-left
-        g.fill(l, b - 1, l + 3, b, z, mid);
-        g.fill(l, b - 3, l + 1, b, z, mid);
-        pixel(g, l + 1, b - 2, z, bright);
+        g.fill(l, b - 1, l + 3, b, mid);
+        g.fill(l, b - 3, l + 1, b, mid);
+        pixel(g, l + 1, b - 2, bright);
         // Bottom-right
-        g.fill(r - 3, b - 1, r, b, z, mid);
-        g.fill(r - 1, b - 3, r, b, z, mid);
-        pixel(g, r - 2, b - 2, z, bright);
+        g.fill(r - 3, b - 1, r, b, mid);
+        g.fill(r - 1, b - 3, r, b, mid);
+        pixel(g, r - 2, b - 2, bright);
     }
 
-    private static void drawCornerGem(GuiGraphics g, int l, int t, int r, int b, int z, int specular, int gem, int bezel) {
+    private static void drawCornerGem(GuiGraphics g, int l, int t, int r, int b, int specular, int gem, int bezel) {
         // Top-left
-        g.fill(l, t, l + 4, t + 1, z, bezel);
-        g.fill(l, t, l + 1, t + 4, z, bezel);
-        g.fill(l + 1, t + 1, l + 3, t + 3, z, gem);
-        pixel(g, l + 1, t + 1, z, specular);
+        g.fill(l, t, l + 4, t + 1, bezel);
+        g.fill(l, t, l + 1, t + 4, bezel);
+        g.fill(l + 1, t + 1, l + 3, t + 3, gem);
+        pixel(g, l + 1, t + 1, specular);
 
         // Top-right
-        g.fill(r - 4, t, r, t + 1, z, bezel);
-        g.fill(r - 1, t, r, t + 4, z, bezel);
-        g.fill(r - 3, t + 1, r - 1, t + 3, z, gem);
-        pixel(g, r - 2, t + 1, z, specular);
+        g.fill(r - 4, t, r, t + 1, bezel);
+        g.fill(r - 1, t, r, t + 4, bezel);
+        g.fill(r - 3, t + 1, r - 1, t + 3, gem);
+        pixel(g, r - 2, t + 1, specular);
 
         // Bottom-left
-        g.fill(l, b - 1, l + 4, b, z, bezel);
-        g.fill(l, b - 4, l + 1, b, z, bezel);
-        g.fill(l + 1, b - 3, l + 3, b - 1, z, gem);
-        pixel(g, l + 1, b - 2, z, specular);
+        g.fill(l, b - 1, l + 4, b, bezel);
+        g.fill(l, b - 4, l + 1, b, bezel);
+        g.fill(l + 1, b - 3, l + 3, b - 1, gem);
+        pixel(g, l + 1, b - 2, specular);
 
         // Bottom-right
-        g.fill(r - 4, b - 1, r, b, z, bezel);
-        g.fill(r - 1, b - 4, r, b, z, bezel);
-        g.fill(r - 3, b - 3, r - 1, b - 1, z, gem);
-        pixel(g, r - 2, b - 2, z, specular);
+        g.fill(r - 4, b - 1, r, b, bezel);
+        g.fill(r - 1, b - 4, r, b, bezel);
+        g.fill(r - 3, b - 3, r - 1, b - 1, gem);
+        pixel(g, r - 2, b - 2, specular);
     }
 
-    private static void pixel(GuiGraphics g, int x, int y, int z, int color) {
-        g.fill(x, y, x + 1, y + 1, z, color);
+    private static void pixel(GuiGraphics g, int x, int y, int color) {
+        g.fill(x, y, x + 1, y + 1, color);
     }
 }

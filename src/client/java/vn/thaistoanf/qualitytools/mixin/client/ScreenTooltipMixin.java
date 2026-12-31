@@ -29,7 +29,7 @@ public abstract class ScreenTooltipMixin {
             CallbackInfoReturnable<List<Component>> cir
     ) {
         if (RenderSystem.isOnRenderThread() && minecraft != null && minecraft.screen != null) {
-            GuiBridge.setActiveTooltipStack(item);
+            GuiBridge.setPendingTooltipStack(item);
         }
     }
 }

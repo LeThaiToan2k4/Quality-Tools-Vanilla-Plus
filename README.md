@@ -10,9 +10,9 @@
 
 <br />
 
-![Minecraft](https://img.shields.io/badge/Minecraft-1.21.5-1E293B?style=for-the-badge&labelColor=0F172A)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.6-1E293B?style=for-the-badge&labelColor=0F172A)
 ![Mod Loader](https://img.shields.io/badge/Fabric%20Loader-0.20.1-7C3AED?style=for-the-badge&labelColor=0F172A)
-![Fabric API](https://img.shields.io/badge/Fabric%20API-0.128.2%2B1.21.5-7C3AED?style=for-the-badge&labelColor=0F172A)
+![Fabric API](https://img.shields.io/badge/Fabric%20API-0.128.2%2B1.21.6-7C3AED?style=for-the-badge&labelColor=0F172A)
 ![Java](https://img.shields.io/badge/Java-21-D97706?style=for-the-badge&labelColor=0F172A)
 
 ![Language](https://img.shields.io/badge/Language-Java-1E293B?style=for-the-badge&labelColor=0F172A)
@@ -33,7 +33,7 @@
 
 ### 1. Overview & Philosophy
 
-**Quality Tools Vanilla+** brings a compact, meaningful equipment quality progression to Minecraft `1.21.5` without turning the game into an overpowered RPG spreadsheet. Crafted tools, weapons, armor, elytra, shields, bows, tridents, and looted dungeon gear naturally roll a quality tier with tuned, authentic Vanilla+ modifiers.
+**Quality Tools Vanilla+** brings a compact, meaningful equipment quality progression to Minecraft `1.21.6` without turning the game into an overpowered RPG spreadsheet. Crafted tools, weapons, armor, elytra, shields, bows, tridents, and looted dungeon gear naturally roll a quality tier with tuned, authentic Vanilla+ modifiers.
 
 - **Vanilla+ Balance:** Modifiers stay intentionally restrained (`+5%` to `+15%` combat/utility gains, `+10%` to `+30%` durability, or modest reach and armor bonuses) so vanilla enchanting, Netherite upgrades, and combat pacing remain intact.
 - **Zero-Config Plug-and-Play:** No JSON config files to manage and no external library dependencies beyond Fabric API. Drop the mod into `mods/` and play.
@@ -145,9 +145,9 @@ Equipping at least **3** `Legendary` pieces across Helmet, Chestplate/Elytra, Le
 ### 5. Installation
 
 1. Install **Java 21** (`https://adoptium.net/`).
-2. Install **Fabric Loader** `0.20.1` or newer for **Minecraft `1.21.5`** (`https://fabricmc.net/use/installer/`).
-3. Download **Fabric API** `0.128.2+1.21.5` (or compatible `1.21.5` release) from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
-4. Place `fabric-api` and `QTVP-fabric-1.21.5-1.0.0.jar` into your `.minecraft/mods/` folder and launch Minecraft `1.21.5`.
+2. Install **Fabric Loader** `0.20.1` or newer for **Minecraft `1.21.6`** (`https://fabricmc.net/use/installer/`).
+3. Download **Fabric API** `0.128.2+1.21.6` (or compatible `1.21.6` release) from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
+4. Place `fabric-api` and `QTVP-fabric-1.21.6-1.0.0.jar` into your `.minecraft/mods/` folder and launch Minecraft `1.21.6`.
 
 ---
 
@@ -159,20 +159,20 @@ Quality Tools Vanilla+ uses a strict 3-layer architecture with compile-time clie
 src/
 +-- main/java/vn/thaistoanf/qualitytools/
 |   +-- core/      # Pure Java 21 domain logic (zero Minecraft/Fabric imports)
-|   +-- bridge/    # 1.21.5 adapters for DataComponents, Attributes, Tags & Naming
+|   +-- bridge/    # 1.21.6 adapters for DataComponents, Attributes, Tags & Naming
 |   +-- content/   # Blocks, Menus, LootFunctions, Server Event Handlers
 |   +-- mixin/     # 13 targeted lifecycle, workstation & gameplay micro-mixins
 +-- client/java/vn/thaistoanf/qualitytools/
     +-- client/         # ClientModInitializer & persisted Light/Dark UI preference
     +-- bridge/client/  # Client tooltip lines, Set [X/3] display & 5-tier frame renderer
     +-- content/client/ # ReforgingScreen (GUI, Enter shortcut, live preview tooltip)
-    +-- mixin/client/   # 5 isolated 1.21.5 tooltip & hotbar display mixins
+    +-- mixin/client/   # 5 isolated 1.21.6 tooltip & hotbar display mixins
 ```
 
 - **Pure Java `core/`:** `QualityTier`, `EquipmentCategory`, `StatType`, `StatPoolTable`, `DurabilityMath`, `PitySchedule`, and `QualityRoller` have zero Minecraft or Fabric dependencies, enabling instant unit-level verification and zero rewrites during Minecraft version upgrades.
 - **Zero-`BlockEntity` Zero-TPS Station:** `ReforgingStationBlock` opens a stateless `ReforgingMenu` backed by `ContainerLevelAccess` and returns unconsumed items cleanly on close (`clearContainer`), adding zero ticking block entities or idle server load.
 - **`DataComponentType` Persistence:** All quality data (`tier`, `stats`, `reforge_pity`, `schema_version`) is stored in `quality_tools_vanilla_plus:quality_data` with DFU `Codec` persistence and `StreamCodec` network sync, alongside native `DataComponents.MAX_DAMAGE` and slot-scoped `ItemAttributeModifiers`.
-- **Multi-Version Porting Readiness:** Version-specific changes stay strictly isolated inside `bridge/`, `content/`, and `mixin/` (such as `1.21.5` data-driven `BlocksAttacks`/`Weapon`/`Tool`/`TooltipDisplay` components, item model definitions, `HoverEvent.ShowItem`, and `RenderType::guiTextured`), leaving `core/` untouched.
+- **Multi-Version Porting Readiness:** Version-specific changes stay strictly isolated inside `bridge/`, `content/`, and `mixin/` (such as `1.21.6` 2D `RenderPipelines`, deferred `GuiGraphics` tooltips, `ChunkSectionLayer`, data-driven `BlocksAttacks`/`Weapon`/`Tool`/`TooltipDisplay` components, item model definitions, and `HoverEvent.ShowItem`), leaving `core/` untouched.
 
 ---
 
@@ -182,7 +182,7 @@ src/
 
 ### 1. Tổng quan & Triết lý thiết kế
 
-**Quality Tools Vanilla+** mang hệ thống phẩm chất trang bị gọn nhẹ, cân bằng vào Minecraft `1.21.5` mà không biến trò chơi thành một hệ thống RPG quá tải chỉ số. Công cụ, vũ khí, giáp, cánh cứng, khiên, cung, đinh ba từ chế tạo hoặc rương kho báu sẽ nhận phẩm chất ngẫu nhiên với các chỉ số tinh chỉnh vừa vặn theo tinh thần Vanilla+.
+**Quality Tools Vanilla+** mang hệ thống phẩm chất trang bị gọn nhẹ, cân bằng vào Minecraft `1.21.6` mà không biến trò chơi thành một hệ thống RPG quá tải chỉ số. Công cụ, vũ khí, giáp, cánh cứng, khiên, cung, đinh ba từ chế tạo hoặc rương kho báu sẽ nhận phẩm chất ngẫu nhiên với các chỉ số tinh chỉnh vừa vặn theo tinh thần Vanilla+.
 
 - **Cân bằng chuẩn Vanilla+:** Các chỉ số tăng/giảm được giữ ở mức hợp lý (`+5%` đến `+15%` sức mạnh/tiện ích, `+10%` đến `+30%` độ bền, hoặc cộng nhẹ giáp/tầm đánh) để không phá vỡ nhịp chơi, hệ thống phù phép hay nâng cấp Netherite gốc.
 - **Cắm là chạy, không cần cấu hình:** Không tệp cấu hình rườm rà và không phụ thuộc thư viện ngoài nào ngoài Fabric API. Chỉ cần bỏ vào thư mục `mods/` và chơi.
@@ -294,9 +294,9 @@ Trang bị tối thiểu **3** món `Legendary` trên 4 ô mặc (Mũ, Áo giáp
 ### 5. Cài đặt
 
 1. Cài đặt **Java 21** (`https://adoptium.net/`).
-2. Cài đặt **Fabric Loader** phiên bản `0.20.1` trở lên cho **Minecraft `1.21.5`** (`https://fabricmc.net/use/installer/`).
-3. Tải **Fabric API** `0.128.2+1.21.5` (hoặc bản tương thích `1.21.5`) từ [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
-4. Đặt cả `fabric-api` và tệp `QTVP-fabric-1.21.5-1.0.0.jar` vào thư mục `.minecraft/mods/` rồi khởi động Minecraft `1.21.5`.
+2. Cài đặt **Fabric Loader** phiên bản `0.20.1` trở lên cho **Minecraft `1.21.6`** (`https://fabricmc.net/use/installer/`).
+3. Tải **Fabric API** `0.128.2+1.21.6` (hoặc bản tương thích `1.21.6`) từ [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api).
+4. Đặt cả `fabric-api` và tệp `QTVP-fabric-1.21.6-1.0.0.jar` vào thư mục `.minecraft/mods/` rồi khởi động Minecraft `1.21.6`.
 
 ---
 
@@ -308,17 +308,17 @@ Quality Tools Vanilla+ áp dụng kiến trúc 3 tầng tách biệt rạch ròi
 src/
 +-- main/java/vn/thaistoanf/qualitytools/
 |   +-- core/      # Logic Java 21 thuần túy (0 import Minecraft/Fabric)
-|   +-- bridge/    # Lớp chuyển đổi 1.21.5 cho DataComponent, Attribute, Tag & Tên
+|   +-- bridge/    # Lớp chuyển đổi 1.21.6 cho DataComponent, Attribute, Tag & Tên
 |   +-- content/   # Khối, Menu, LootFunction, xử lý sự kiện phía server
 |   +-- mixin/     # 13 micro-mixin cho vòng đời vật phẩm, bàn chế tạo & cơ chế chơi
 +-- client/java/vn/thaistoanf/qualitytools/
     +-- client/         # ClientModInitializer & lưu tùy chọn Light/Dark UI
     +-- bridge/client/  # Dòng tooltip, hiển thị [Set X/3] & vẽ khung 5 bậc
     +-- content/client/ # ReforgingScreen (GUI, phím Enter, tooltip xem trước)
-    +-- mixin/client/   # 5 mixin tooltip và tên vật phẩm trên hotbar (1.21.5)
+    +-- mixin/client/   # 5 mixin tooltip và tên vật phẩm trên hotbar (1.21.6)
 ```
 
 - **Tầng `core/` Java thuần túy:** `QualityTier`, `EquipmentCategory`, `StatType`, `StatPoolTable`, `DurabilityMath`, `PitySchedule` và `QualityRoller` không phụ thuộc bất kỳ thư viện Minecraft hay Fabric nào, giúp kiểm thử nhanh và nâng cấp phiên bản gọn nhẹ.
 - **Không `BlockEntity`, không tốn TPS:** `ReforgingStationBlock` dùng `ReforgingMenu` phi trạng thái thông qua `ContainerLevelAccess` và hoàn trả vật phẩm qua `clearContainer` khi đóng giao diện, không tạo tick ngầm trên máy chủ.
 - **Lưu trữ bằng `DataComponentType`:** Dữ liệu phẩm chất (`tier`, `stats`, `reforge_pity`, `schema_version`) được lưu trong `quality_tools_vanilla_plus:quality_data` thông qua DFU `Codec` và đồng bộ mạng qua `StreamCodec`, kết hợp `DataComponents.MAX_DAMAGE` và `ItemAttributeModifiers` theo đúng slot.
-- **Sẵn sàng nâng cấp đa phiên bản:** Mọi thay đổi theo phiên bản Minecraft được cô lập hoàn toàn trong `bridge/`, `content/` và `mixin/` (như hệ thống component `BlocksAttacks`/`Weapon`/`Tool`/`TooltipDisplay` của `1.21.5`, định nghĩa item model, `HoverEvent.ShowItem` và `RenderType::guiTextured`), giữ nguyên hoàn toàn tầng `core/`.
+- **Sẵn sàng nâng cấp đa phiên bản:** Mọi thay đổi theo phiên bản Minecraft được cô lập hoàn toàn trong `bridge/`, `content/` và `mixin/` (như hệ thống `RenderPipelines` 2D và deferred tooltip trên `GuiGraphics` của `1.21.6`, `ChunkSectionLayer`, component `BlocksAttacks`/`Weapon`/`Tool`/`TooltipDisplay`, định nghĩa item model và `HoverEvent.ShowItem`), giữ nguyên hoàn toàn tầng `core/`.

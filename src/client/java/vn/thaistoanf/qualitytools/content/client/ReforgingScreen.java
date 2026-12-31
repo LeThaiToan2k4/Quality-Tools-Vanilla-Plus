@@ -10,7 +10,7 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -37,8 +37,8 @@ public final class ReforgingScreen extends AbstractContainerScreen<ReforgingMenu
     );
 
     private static final int TEXTURE_SIZE = 256;
-    private static final int LIGHT_LABEL_COLOR = 0x404040;
-    private static final int DARK_LABEL_COLOR = 0xE4E4EC;
+    private static final int LIGHT_LABEL_COLOR = 0xFF404040;
+    private static final int DARK_LABEL_COLOR = 0xFFE4E4EC;
 
     // Reforge Button bounds & atlas coordinates
     public static final int REFORGE_BUTTON_OFFSET_X = 117;
@@ -278,7 +278,7 @@ public final class ReforgingScreen extends AbstractContainerScreen<ReforgingMenu
             int height
     ) {
         graphics.blit(
-                RenderType::guiTextured,
+                RenderPipelines.GUI_TEXTURED,
                 texture,
                 x,
                 y,
@@ -311,7 +311,7 @@ public final class ReforgingScreen extends AbstractContainerScreen<ReforgingMenu
                             ? "gui.quality_tools_vanilla_plus.theme.to_light"
                             : "gui.quality_tools_vanilla_plus.theme.to_dark"
             );
-            graphics.renderTooltip(this.font, themeTooltip, mouseX, mouseY);
+            graphics.setTooltipForNextFrame(this.font, themeTooltip, mouseX, mouseY);
             return;
         }
 
@@ -321,10 +321,11 @@ public final class ReforgingScreen extends AbstractContainerScreen<ReforgingMenu
                 ReforgingMenu.ReforgeStatus status = this.menu.getReforgeStatus();
                 Component reason = getDisabledReason(status);
                 if (reason != null) {
-                    graphics.renderTooltip(this.font, reason, mouseX, mouseY);
+                    graphics.setTooltipForNextFrame(this.font, reason, mouseX, mouseY);
                 }
             } else {
-                graphics.renderComponentTooltip(this.font, this.buildReforgeButtonTooltip(), mouseX, mouseY);
+                GuiBridge.clearPendingTooltipStack();
+                graphics.setComponentTooltipForNextFrame(this.font, this.buildReforgeButtonTooltip(), mouseX, mouseY);
             }
             return;
         }
@@ -333,7 +334,7 @@ public final class ReforgingScreen extends AbstractContainerScreen<ReforgingMenu
         if (this.menu.getCarried().isEmpty() && hovered != null && !hovered.hasItem()) {
             Component hint = getEmptySlotHint(hovered.index);
             if (hint != null) {
-                graphics.renderTooltip(this.font, hint, mouseX, mouseY);
+                graphics.setTooltipForNextFrame(this.font, hint, mouseX, mouseY);
             }
         }
     }
